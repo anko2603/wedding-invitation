@@ -25,9 +25,18 @@ export async function registerRoutes(
     if (!wish) {
       // Seed a default wish if none exists (for demo purposes)
       if (id === 1) {
+        const shayari = `Hamari pehli baat LinkedIn pe hui thi start,  
+Professional journey se dil ne liya personal wala part.  
+Thode gusse wale ho, par ho bilkul pure heart,  
+Bacche jaise ho, par ho meri life ka sabse pyara part.  
+
+Career ke raaste pe ab saath zindagi bhar chalna hai,  
+Har janamdin pe tumhe aur zor se apna kehna hai.  
+Main bohot grateful hoon, jo mila mujhe tera pyar,  
+I love you my love, tu hi mera duniya bhar ka yaar.`;
         const newWish = await storage.createWish({
           recipientName: "My Love",
-          message: "Happy Birthday to the most amazing person in my life! You make every day brighter.",
+          message: shayari,
         });
         return res.json(newWish);
       }

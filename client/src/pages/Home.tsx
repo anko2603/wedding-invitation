@@ -5,8 +5,8 @@ import { MusicPlayer } from "@/components/MusicPlayer";
 import { useGeneratePoem } from "@/hooks/use-ai";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, ArrowRight, Heart, Star, Sparkles, Send } from "lucide-react";
-import photo from "@assets/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
-import finalPhoto from "@assets/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768307383037.jpeg";
+import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
+import finalPhoto from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
 
 // Animation Variants
 const pageVariants = {

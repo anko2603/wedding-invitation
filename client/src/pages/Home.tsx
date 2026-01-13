@@ -124,8 +124,8 @@ I love you my love, tu hi mera duniya bhar ka yaar.`}
                   Looking at this photo reminds me of how lucky I am. Your smile brightens my darkest days, and your love makes every ordinary moment feel magical.
                 </p>
                 
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  I wanted to play our song while you read this, just to set the mood right.
+                <p className="text-lg text-muted-foreground leading-relaxed italic">
+                  "Looking at us, I see more than just a photo—I see a journey of two souls who found their way to each other. Every moment we spend together is a beautiful memory in the making. You're not just my partner; you're my best friend, my peace, and my greatest adventure. I love you more than words can say."
                 </p>
 
                 <div className="pt-4">

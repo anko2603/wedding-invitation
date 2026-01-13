@@ -5,7 +5,8 @@ import { MusicPlayer } from "@/components/MusicPlayer";
 import { useGeneratePoem } from "@/hooks/use-ai";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, ArrowRight, Heart, Star, Sparkles, Send } from "lucide-react";
-import photo from "@assets/stock_images/romantic_couple_birt_97c6737a.jpg";
+import photo from "@assets/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
+import finalPhoto from "@assets/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768307383037.jpeg";
 
 // Animation Variants
 const pageVariants = {
@@ -165,6 +166,13 @@ function PoemGenerator() {
       initial="initial" animate="animate" exit="exit" variants={pageVariants}
     >
       <div className="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
+        <div className="mb-8 overflow-hidden rounded-2xl aspect-video border-4 border-white/50 shadow-lg">
+          <img 
+            src={finalPhoto} 
+            alt="Our final memory" 
+            className="w-full h-full object-cover"
+          />
+        </div>
         {/* Decorative Circles */}
         <div className="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-accent/10 rounded-full blur-3xl" />

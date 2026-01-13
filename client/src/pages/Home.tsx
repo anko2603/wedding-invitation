@@ -4,7 +4,7 @@ import { GiftBox } from "@/components/GiftBox";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import { useGeneratePoem } from "@/hooks/use-ai";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowRight, Heart, Star, Sparkles, Send, Share2, QrCode } from "lucide-react";
+import { Loader2, ArrowRight, Heart, Star, Sparkles, Send, Share2, QrCode, MessageCircle } from "lucide-react";
 import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
 import finalPhoto from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
 import { QRCodeSVG } from "qrcode.react";
@@ -24,6 +24,9 @@ export default function Home() {
   const [musicStarted, setMusicStarted] = useState(false);
   const [showQR, setShowQR] = useState(false);
   
+  const currentUrl = window.location.href;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`Check out this special birthday surprise: ${currentUrl}`)}`;
+  
   useEffect(() => {
     const startMusic = () => {
       if (!musicStarted) {
@@ -40,8 +43,6 @@ export default function Home() {
     };
   }, [musicStarted]);
 
-  const currentUrl = window.location.href;
-  
   // Handlers
   const handleOpenGift = () => {
     setShowContent(true);
@@ -81,8 +82,20 @@ export default function Home() {
               onClick={e => e.stopPropagation()}
             >
               <h3 className="text-2xl font-bold text-primary">Share the Love</h3>
-              <div className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
-                <QRCodeSVG value={currentUrl} size={200} />
+              <div className="flex flex-col items-center gap-4 w-full">
+                <div className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
+                  <QRCodeSVG value={currentUrl} size={200} />
+                </div>
+                
+                <a 
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-4 rounded-xl bg-[#25D366] text-white font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg shadow-[#25D366]/20"
+                >
+                  <MessageCircle size={20} />
+                  Share on WhatsApp
+                </a>
               </div>
               <p className="text-sm text-muted-foreground text-center">
                 Scan this QR code to open the birthday surprise on another device!

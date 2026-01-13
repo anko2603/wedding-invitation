@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GiftBox } from "@/components/GiftBox";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import { useGeneratePoem } from "@/hooks/use-ai";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowRight, Heart, Star, Sparkles, Send } from "lucide-react";
+import { Loader2, ArrowRight, Heart, Star, Sparkles, Send, Share2, QrCode } from "lucide-react";
 import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
 import finalPhoto from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
+import { QRCodeSVG } from "qrcode.react";
 
 // Animation Variants
 const pageVariants = {
@@ -20,10 +21,15 @@ import songPath from "@/assets/song.mp3";
 export default function Home() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [showContent, setShowContent] = useState(false);
+  const [musicStarted, setMusicStarted] = useState(false);
+  const [showQR, setShowQR] = useState(false);
+  
+  const currentUrl = window.location.href;
   
   // Handlers
   const handleOpenGift = () => {
     setShowContent(true);
+    setMusicStarted(true);
   };
 
   const nextStep = () => {
@@ -32,8 +38,50 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center p-4 md:p-8 overflow-hidden relative">
-      <MusicPlayer autoPlay={step > 1} />
+      <MusicPlayer autoPlay={musicStarted} />
       
+      {/* Share Button & QR Modal */}
+      <div className="fixed top-6 right-6 z-50 flex gap-2">
+        <button 
+          onClick={() => setShowQR(!showQR)}
+          className="p-3 rounded-full bg-white/80 backdrop-blur-sm border border-primary/20 text-primary shadow-lg hover-elevate active-elevate-2"
+          title="Share QR Code"
+        >
+          <QrCode size={20} />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {showQR && (
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+            onClick={() => setShowQR(false)}
+          >
+            <div 
+              className="bg-white p-8 rounded-3xl shadow-2xl flex flex-col items-center gap-6 max-w-sm w-full"
+              onClick={e => e.stopPropagation()}
+            >
+              <h3 className="text-2xl font-bold text-primary">Share the Love</h3>
+              <div className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
+                <QRCodeSVG value={currentUrl} size={200} />
+              </div>
+              <p className="text-sm text-muted-foreground text-center">
+                Scan this QR code to open the birthday surprise on another device!
+              </p>
+              <button 
+                onClick={() => setShowQR(false)}
+                className="w-full py-3 rounded-xl bg-primary text-white font-bold hover-elevate"
+              >
+                Close
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <AnimatePresence mode="wait">
         {step === 1 && (
           <motion.div 

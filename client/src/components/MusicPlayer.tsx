@@ -22,16 +22,18 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
       onend: () => setIsPlaying(false),
     });
 
-    if (autoPlay) {
-      soundRef.current.play();
-    }
-
     return () => {
       if (soundRef.current) {
         soundRef.current.unload();
       }
     };
-  }, [autoPlay]);
+  }, []);
+
+  useEffect(() => {
+    if (autoPlay && soundRef.current && !isPlaying) {
+      soundRef.current.play();
+    }
+  }, [autoPlay, isPlaying]);
 
   const togglePlay = () => {
     if (!soundRef.current) return;

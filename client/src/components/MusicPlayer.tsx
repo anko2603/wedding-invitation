@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import { Play, Pause, Music, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 
-const SONG_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"; // Tu Hoke Mera Lage Re placeholder
+const SONG_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"; // Placeholder for more romantic song
 
 export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);

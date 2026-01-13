@@ -1,38 +1,32 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { wishes, type Wish, type InsertWish } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getWish(id: number): Promise<Wish | undefined>;
+  createWish(wish: InsertWish): Promise<Wish>;
+  markWishAsOpened(id: number): Promise<Wish | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
+export class DatabaseStorage implements IStorage {
+  async getWish(id: number): Promise<Wish | undefined> {
+    const [wish] = await db.select().from(wishes).where(eq(wishes.id, id));
+    return wish;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async createWish(insertWish: InsertWish): Promise<Wish> {
+    const [wish] = await db.insert(wishes).values(insertWish).returning();
+    return wish;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async markWishAsOpened(id: number): Promise<Wish | undefined> {
+    const [wish] = await db
+      .update(wishes)
+      .set({ isOpened: true })
+      .where(eq(wishes.id, id))
+      .returning();
+    return wish;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

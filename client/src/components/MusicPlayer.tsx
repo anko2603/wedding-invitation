@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import { Play, Pause, Music, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 
-const SONG_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"; // "Apna Bana Le" placeholder (Real URL would go here)
+import songPath from "@/assets/song.mp3";
 
 export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -12,8 +12,9 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
 
   useEffect(() => {
     soundRef.current = new Howl({
-      src: [SONG_URL],
-      html5: true, // Force HTML5 Audio to allow streaming large files
+      src: [songPath],
+      format: ['mp3'],
+      html5: true,
       loop: true,
       volume: 0.5,
       onplay: () => setIsPlaying(true),

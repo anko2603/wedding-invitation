@@ -15,6 +15,8 @@ const pageVariants = {
   exit: { opacity: 0, x: -20 }
 };
 
+import songPath from "@/assets/song.mp3";
+
 export default function Home() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [showContent, setShowContent] = useState(false);

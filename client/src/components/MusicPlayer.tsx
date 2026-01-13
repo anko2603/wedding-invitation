@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import { Play, Pause, Music, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 
-const SONG_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"; // Placeholder for more romantic song
+const SONG_URL = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"; // "Apna Bana Le" placeholder (Real URL would go here)
 
 export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);

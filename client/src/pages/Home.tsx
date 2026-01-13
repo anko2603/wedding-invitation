@@ -58,9 +58,17 @@ export default function Home() {
                 <Sparkles className="absolute top-6 right-6 text-accent w-8 h-8 opacity-50" />
                 
                 <h2 className="text-5xl md:text-6xl text-primary mb-6 heartbeat">Happy Birthday!</h2>
-                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 font-medium">
-                  To the most amazing person in my life. Today isn't just your birthday, it's a celebration of you and the beautiful light you bring into my world.
-                </p>
+                <div className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 font-hand whitespace-pre-line text-left">
+                  {`Hamari pehli baat LinkedIn pe hui thi start,  
+Professional journey se dil ne liya personal wala part.  
+Thode gusse wale ho, par ho bilkul pure heart,  
+Bacche jaise ho, par ho meri life ka sabse pyara part.  
+
+Career ke raaste pe ab saath zindagi bhar chalna hai,  
+Har janamdin pe tumhe aur zor se apna kehna hai.  
+Main bohot grateful hoon, jo mila mujhe tera pyar,  
+I love you my love, tu hi mera duniya bhar ka yaar.`}
+                </div>
                 <button
                   onClick={nextStep}
                   className="group relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white transition-all duration-200 bg-primary rounded-full hover:bg-primary/90 hover:scale-105 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"

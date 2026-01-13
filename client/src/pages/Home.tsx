@@ -24,6 +24,22 @@ export default function Home() {
   const [musicStarted, setMusicStarted] = useState(false);
   const [showQR, setShowQR] = useState(false);
   
+  useEffect(() => {
+    const startMusic = () => {
+      if (!musicStarted) {
+        setMusicStarted(true);
+      }
+    };
+
+    window.addEventListener('click', startMusic);
+    window.addEventListener('touchstart', startMusic);
+
+    return () => {
+      window.removeEventListener('click', startMusic);
+      window.removeEventListener('touchstart', startMusic);
+    };
+  }, [musicStarted]);
+
   const currentUrl = window.location.href;
   
   // Handlers

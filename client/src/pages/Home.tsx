@@ -121,11 +121,11 @@ I love you my love, tu hi mera duniya bhar ka yaar.`}
                 </h2>
                 
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Looking at this photo reminds me of how lucky I am. Your smile brightens my darkest days, and your love makes every ordinary moment feel magical.
+                  Looking at this photo, I'm reminded of why I fall for you every single day. Your smile is my favorite sight, and being with you is my favorite place to be.
                 </p>
                 
-                <p className="text-lg text-muted-foreground leading-relaxed italic">
-                  "Looking at us, I see more than just a photo—I see a journey of two souls who found their way to each other. Every moment we spend together is a beautiful memory in the making. You're not just my partner; you're my best friend, my peace, and my greatest adventure. I love you more than words can say."
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Every moment we spend together is a memory I'll cherish forever. You are my best friend and my greatest adventure. I love you so much.
                 </p>
 
                 <div className="pt-4">

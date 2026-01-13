@@ -83,10 +83,14 @@ export default function Home() {
             >
               <h3 className="text-2xl font-bold text-primary">Share the Love</h3>
               <div className="flex flex-col items-center gap-4 w-full">
-                <div className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
+                <div id="qr-code-to-download" className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
                   <QRCodeSVG value={currentUrl} size={200} />
                 </div>
                 
+                <p className="text-sm text-muted-foreground text-center italic">
+                  Take a screenshot of this QR code to share it!
+                </p>
+
                 <a 
                   href={whatsappUrl}
                   target="_blank"
@@ -94,7 +98,7 @@ export default function Home() {
                   className="w-full py-4 rounded-xl bg-[#25D366] text-white font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg shadow-[#25D366]/20"
                 >
                   <MessageCircle size={20} />
-                  Share on WhatsApp
+                  Share Link on WhatsApp
                 </a>
               </div>
               <p className="text-sm text-muted-foreground text-center">

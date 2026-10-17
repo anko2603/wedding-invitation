@@ -1,355 +1,303 @@
-import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { GiftBox } from "@/components/GiftBox";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MusicPlayer } from "@/components/MusicPlayer";
-import { useGeneratePoem } from "@/hooks/use-ai";
-import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowRight, Heart, Star, Sparkles, Send, Share2, QrCode, MessageCircle } from "lucide-react";
-import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
-import finalPhoto from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
+import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
 
-// Animation Variants
-const pageVariants = {
-  initial: { opacity: 0, x: 20 },
-  animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -20 }
-};
-
-import songPath from "@/assets/song.mp3";
+const directionsUrl = "https://maps.app.goo.gl/v5Souo1SjoUYkH4N7";
+const albumPages = [
+  { kind: "photo" as const, label: "A little moment", detail: "A beginning, held close." },
+  { kind: "placeholder" as const, file: "image_1792233498001.png" },
+  { kind: "placeholder" as const, file: "image_1792233543596.png" },
+  { kind: "placeholder" as const, file: "image_1792233556884.png" },
+  { kind: "placeholder" as const, file: "image_1792233583297.png" },
+  { kind: "placeholder" as const, file: "image_1792233597748.png" },
+  { kind: "placeholder" as const, file: "image_1792233622766.png" },
+  { kind: "placeholder" as const, file: "image_1792233659105.png" },
+];
+const events = [
+  { name: "Haldi", day: "7 February 2027", time: "5:00 PM–11:00 PM", number: "01" },
+  { name: "Mehndi", day: "8 February 2027", time: "5:00 PM–11:00 PM", number: "02" },
+  { name: "Engagement", day: "9 February 2027", time: "12:00 PM–3:00 PM", number: "03" },
+  { name: "Wedding", day: "9 February 2027", time: "8:00 PM onwards", number: "04" },
+];
 
 export default function Home() {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [showContent, setShowContent] = useState(false);
-  const [musicStarted, setMusicStarted] = useState(false);
-  const [showQR, setShowQR] = useState(false);
-  
-  const currentUrl = window.location.href;
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(`Check out this special birthday surprise: ${currentUrl}`)}`;
-  
+  const [opened, setOpened] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const [page, setPage] = useState(0);
+  const [shared, setShared] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const albumRef = useRef<HTMLElement>(null);
+  const touchStartX = useRef<number | null>(null);
+  const reducedMotion = useReducedMotion();
+  const transition = reducedMotion ? { duration: 0.01 } : { duration: 0.65, ease: [0.22, 0.7, 0.25, 1] as const };
+  const invitationUrl = typeof window !== "undefined" ? window.location.href : "";
+
   useEffect(() => {
-    const startMusic = () => {
-      if (!musicStarted) {
-        setMusicStarted(true);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(bounds.width * ratio));
+      canvas.height = Math.max(1, Math.round(bounds.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#a94d60";
+      ctx.fillRect(0, 0, bounds.width, bounds.height);
+      ctx.fillStyle = "rgba(255,246,231,.16)";
+      for (let i = 0; i < 110; i++) {
+        const x = (i * 97) % Math.max(1, bounds.width);
+        const y = (i * 53) % Math.max(1, bounds.height);
+        ctx.fillRect(x, y, 1.5, 1.5);
       }
     };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
 
-    window.addEventListener('click', startMusic);
-    window.addEventListener('touchstart', startMusic);
-
-    return () => {
-      window.removeEventListener('click', startMusic);
-      window.removeEventListener('touchstart', startMusic);
-    };
-  }, [musicStarted]);
-
-  // Handlers
-  const handleOpenGift = () => {
-    setShowContent(true);
-    setMusicStarted(true);
+  const scratch = (event: PointerEvent<HTMLCanvasElement>) => {
+    if (revealed || event.buttons === 0) return;
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const bounds = canvas.getBoundingClientRect();
+    context.globalCompositeOperation = "destination-out";
+    context.beginPath();
+    context.arc(event.clientX - bounds.left, event.clientY - bounds.top, 25, 0, Math.PI * 2);
+    context.fill();
   };
 
-  const nextStep = () => {
-    setStep(prev => (prev < 3 ? prev + 1 : prev) as 1 | 2 | 3);
+  const reveal = () => {
+    setRevealed(true);
+    const context = canvasRef.current?.getContext("2d");
+    if (context && canvasRef.current) context.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
   };
 
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 md:p-8 overflow-hidden relative">
-      <MusicPlayer autoPlay={musicStarted} />
-      
-      {/* Share Button & QR Modal */}
-      <div className="fixed top-6 right-6 z-50 flex gap-2">
-        <button 
-          onClick={() => setShowQR(!showQR)}
-          className="p-3 rounded-full bg-white/80 backdrop-blur-sm border border-primary/20 text-primary shadow-lg hover-elevate active-elevate-2"
-          title="Share QR Code"
-        >
-          <QrCode size={20} />
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {showQR && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
-            onClick={() => setShowQR(false)}
-          >
-            <div 
-              className="bg-white p-8 rounded-3xl shadow-2xl flex flex-col items-center gap-6 max-w-sm w-full"
-              onClick={e => e.stopPropagation()}
-            >
-              <h3 className="text-2xl font-bold text-primary">Share the Love</h3>
-              <div className="flex flex-col items-center gap-4 w-full">
-                <div id="qr-code-to-download" className="p-4 bg-white border-8 border-primary/10 rounded-2xl shadow-inner">
-                  <QRCodeSVG value={currentUrl} size={200} />
-                </div>
-                
-                <p className="text-sm text-muted-foreground text-center italic">
-                  Take a screenshot of this QR code to share it!
-                </p>
-
-                <a 
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 rounded-xl bg-[#25D366] text-white font-bold flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg shadow-[#25D366]/20"
-                >
-                  <MessageCircle size={20} />
-                  Share Link on WhatsApp
-                </a>
-              </div>
-              <p className="text-sm text-muted-foreground text-center">
-                Scan this QR code to open the birthday surprise on another device!
-              </p>
-              <button 
-                onClick={() => setShowQR(false)}
-                className="w-full py-3 rounded-xl bg-primary text-white font-bold hover-elevate"
-              >
-                Close
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence mode="wait">
-        {step === 1 && (
-          <motion.div 
-            key="step1"
-            className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[80vh]"
-            initial="initial" animate="animate" exit="exit" variants={pageVariants}
-            transition={{ duration: 0.5 }}
-          >
-            {!showContent ? (
-              <div className="flex flex-col items-center">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl text-center mb-12 text-primary drop-shadow-sm">
-                  A Special Surprise <br/> <span className="text-foreground/80 text-3xl md:text-4xl">For My Love</span>
-                </h1>
-                <GiftBox onOpen={handleOpenGift} />
-              </div>
-            ) : (
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="glass-card rounded-3xl p-8 md:p-12 text-center max-w-lg mx-auto relative overflow-hidden"
-              >
-                {/* Decorative background elements */}
-                <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary/50 via-accent/50 to-primary/50" />
-                <Sparkles className="absolute top-6 right-6 text-accent w-8 h-8 opacity-50" />
-                
-                <h2 className="text-5xl md:text-6xl text-primary mb-6 heartbeat">Happy Birthday!</h2>
-                <div className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 font-hand whitespace-pre-line text-left">
-                  {`Hamari pehli baat LinkedIn pe hui thi start,  
-Professional journey se dil ne liya personal wala part.  
-Thode gusse wale ho, par ho bilkul pure heart,  
-Bacche jaise ho, par ho meri life ka sabse pyara part.  
-
-Career ke raaste pe ab saath zindagi bhar chalna hai,  
-Har janamdin pe tumhe aur zor se apna kehna hai.  
-Main bohot grateful hoon, jo mila mujhe tera pyar,  
-I love you my love, tu hi mera duniya bhar ka yaar.`}
-                </div>
-                <button
-                  onClick={nextStep}
-                  className="group relative inline-flex items-center justify-center px-8 py-4 font-semibold text-white transition-all duration-200 bg-primary rounded-full hover:bg-primary/90 hover:scale-105 hover:shadow-lg hover:shadow-primary/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
-                >
-                  Take a walk down memory lane
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-
-        {step === 2 && (
-          <motion.div
-            key="step2"
-            className="w-full max-w-4xl mx-auto flex flex-col items-center min-h-[80vh] justify-center"
-            initial="initial" animate="animate" exit="exit" variants={pageVariants}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="grid md:grid-cols-2 gap-8 items-center glass-card rounded-3xl p-6 md:p-10 w-full">
-              {/* Photo Side */}
-              <div className="relative transform rotate-[-2deg] hover:rotate-0 transition-transform duration-500">
-                <div className="absolute inset-0 bg-white shadow-lg rounded-sm transform translate-x-2 translate-y-2" />
-                <div className="relative bg-white p-4 pb-16 shadow-xl rounded-sm">
-                  <div className="aspect-[4/5] overflow-hidden bg-gray-100 rounded-sm">
-                    {/* STOCK IMAGE IMPORTED FROM ASSETS */}
-                    <img 
-                      src={photo} 
-                      alt="Us together" 
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <p className="absolute bottom-4 left-0 w-full text-center font-hand text-2xl text-gray-600">
-                    Just the two of us...
-                  </p>
-                </div>
-                {/* Tape effect */}
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-white/40 backdrop-blur-sm shadow-sm rotate-2" />
-              </div>
-
-              {/* Text Side */}
-              <div className="text-center md:text-left space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/20 text-accent-foreground text-sm font-medium">
-                  <Heart className="w-4 h-4 fill-current" />
-                  <span>Cherished Memories</span>
-                </div>
-                
-                <h2 className="text-4xl md:text-5xl leading-tight">
-                  Every moment with you is a <span className="text-primary italic">treasure</span>.
-                </h2>
-                
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Looking at this photo, I'm reminded of why I fall for you every single day. Your smile is my favorite sight, and being with you is my favorite place to be.
-                </p>
-                
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Every moment we spend together is a memory I'll cherish forever. You are my best friend and my greatest adventure. I love you so much.
-                </p>
-
-                <div className="pt-4">
-                  <button
-                    onClick={nextStep}
-                    className="w-full md:w-auto inline-flex items-center justify-center px-8 py-4 font-semibold text-white transition-all duration-200 bg-primary rounded-full hover:bg-primary/90 hover:scale-105 hover:shadow-lg hover:shadow-primary/30"
-                  >
-                    One last surprise for you
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {step === 3 && (
-          <PoemGenerator key="step3" />
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-function PoemGenerator() {
-  const [topic, setTopic] = useState("");
-  const { mutate, isPending, data, error } = useGeneratePoem();
-  const { toast } = useToast();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!topic.trim()) {
-      toast({
-        title: "Please tell me something",
-        description: "I need a little inspiration to write your poem!",
-        variant: "destructive",
-      });
-      return;
+  const turnPage = (direction: number) => setPage((current) => (current + direction + albumPages.length) % albumPages.length);
+  const shareInvitation = async () => {
+    const title = "Ankita & Shivam — Wedding Invitation";
+    const text = "With our families' blessings, Ankita & Shivam invite you to celebrate their wedding.";
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text, url: invitationUrl });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${invitationUrl}`)}`, "_blank", "noopener,noreferrer");
+      }
+      setShared(true);
+      window.setTimeout(() => setShared(false), 2200);
+    } catch {
+      // A dismissed native share sheet is not an error for the guest.
     }
-    mutate({ topic, tone: "romantic" });
   };
 
   return (
-    <motion.div
-      className="w-full max-w-2xl mx-auto"
-      initial="initial" animate="animate" exit="exit" variants={pageVariants}
-    >
-      <div className="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
-        <div className="mb-8 overflow-hidden rounded-2xl aspect-video border-4 border-white/50 shadow-lg">
-          <img 
-            src={finalPhoto} 
-            alt="Our final memory" 
-            className="w-full h-full object-cover"
-          />
-        </div>
-        {/* Decorative Circles */}
-        <div className="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-accent/10 rounded-full blur-3xl" />
+    <main className="invitation-shell min-h-[100dvh] overflow-hidden">
+      <MusicPlayer autoPlay={opened} />
+      <header className="site-bar">
+        <a className="wordmark" href="#top" aria-label="Ankita and Shivam, back to beginning">A <span>&</span> S</a>
+        <button className="share-button" onClick={shareInvitation} aria-label="Share wedding invitation">
+          {shared ? <Check size={16} /> : <Share2 size={16} />}
+          <span>{shared ? "Link ready" : "Share invitation"}</span>
+        </button>
+      </header>
 
-        <div className="relative z-10">
-          {!data ? (
-            <div className="text-center space-y-8">
-              <div>
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary mb-6">
-                  <Sparkles size={24} />
-                </div>
-                <h2 className="text-4xl font-bold mb-3">A Poem Just For You</h2>
-                <p className="text-muted-foreground text-lg">
-                  Tell me what you love most about our relationship, a fond memory, or just a word that describes us. I'll turn it into poetry.
-                </p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="relative">
-                  <textarea
-                    value={topic}
-                    onChange={(e) => setTopic(e.target.value)}
-                    placeholder="e.g., our first date at the coffee shop, the way you laugh, our road trip..."
-                    className="w-full min-h-[120px] p-4 rounded-xl border-2 border-border bg-white/50 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all resize-none text-lg placeholder:text-muted-foreground/50"
-                    disabled={isPending}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="w-full py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-primary to-primary/90 text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none transition-all duration-200 flex items-center justify-center gap-2"
-                >
-                  {isPending ? (
-                    <>
-                      <Loader2 className="animate-spin" />
-                      Weaving magic words...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={20} />
-                      Generate Poem
-                    </>
-                  )}
-                </button>
-              </form>
-              
-              {error && (
-                <p className="text-destructive mt-4 font-medium">
-                  Oops! The muse is shy. Please try again.
-                </p>
-              )}
-            </div>
-          ) : (
+      <section id="top" className={`cover-section ${opened ? "cover-section--opened" : ""}`}>
+        <div className="cover-ornament cover-ornament--left" aria-hidden="true" />
+        <div className="cover-ornament cover-ornament--right" aria-hidden="true" />
+        <div className="cover-frame">
+          {opened && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center"
-            >
-              <div className="mb-8">
-                <Star className="w-8 h-8 text-accent mx-auto mb-2 fill-current" />
-                <h3 className="text-3xl font-bold text-primary mb-2">My Dearest...</h3>
-                <div className="w-16 h-1 bg-primary/20 mx-auto rounded-full" />
-              </div>
-
-              <div className="bg-white/80 p-8 rounded-xl shadow-inner border border-white/50 mb-8 relative">
-                 <div className="font-hand text-2xl md:text-3xl leading-relaxed text-foreground/90 whitespace-pre-wrap">
-                  {data.poem}
-                 </div>
-                 <div className="mt-8 text-right font-hand text-xl text-primary opacity-80">
-                   - Forever Yours
-                 </div>
-              </div>
-
-              <div className="flex justify-center gap-4">
-                 <button 
-                   onClick={() => window.location.reload()}
-                   className="px-6 py-2 rounded-full border border-border hover:bg-muted text-muted-foreground transition-colors"
-                 >
-                   Start Over
-                 </button>
-              </div>
-            </motion.div>
+              className="cover-open-flap"
+              aria-hidden="true"
+              initial={{ rotateY: 0 }}
+              animate={{ rotateY: -180 }}
+              transition={transition}
+            />
           )}
+          <p className="eyebrow cover-kicker">A family celebration • Kanpur</p>
+          <div className="cover-flourish" aria-hidden="true"><span /><b /><span /></div>
+          <p className="cover-intro">With the blessings of our families</p>
+          <h1 className="cover-names">Ankita <em>&amp;</em><br className="mobile-break" /> Shivam</h1>
+          <p className="cover-date">9 February 2027 <i>·</i> Kanpur</p>
+          <div className="cover-rule"><span /></div>
+          <p className="cover-blessing">Together with our families, we invite you<br className="desktop-break" /> to be part of the beginning of forever.</p>
+          {!opened ? (
+            <button className="open-invitation" onClick={() => setOpened(true)}>
+              <span>Tap to open invitation</span><ArrowRight size={17} />
+            </button>
+          ) : (
+            <a className="open-invitation open-invitation--opened" href="#scratch">
+              <span>Read our invitation</span><ArrowDown size={16} />
+            </a>
+          )}
+          <p className="cover-footnote">A keepsake made with love</p>
         </div>
-      </div>
-    </motion.div>
+        <div className="cover-bottom-note"><span>Scroll to unfold</span><span className="scroll-line" /></div>
+      </section>
+
+      <section className="welcome-section section-wrap">
+        <div className="welcome-side-note">A note from us <span>01 / 04</span></div>
+        <div className="welcome-copy">
+          <p className="eyebrow">The next chapter</p>
+          <h2>Two families.<br /><em>One beautiful</em> beginning.</h2>
+          <p className="welcome-description">Some stories begin quietly, then gather everyone we love around them. Ours is becoming a marriage—and we would be so glad to celebrate it with you.</p>
+          <a href="#events" className="text-link">See the celebration <ArrowDown size={15} /></a>
+        </div>
+        <div className="welcome-stamp" aria-hidden="true"><span>WITH LOVE</span><b>A<span />S</b><span>FEBRUARY 2027</span></div>
+      </section>
+
+      <section id="scratch" className="scratch-section section-wrap">
+        <div className="section-heading">
+          <p className="eyebrow">A little secret</p>
+          <h2>There’s something<br /><em>we can’t wait to share.</em></h2>
+        </div>
+        <div className={`scratch-card ${revealed ? "scratch-card--revealed" : ""}`}>
+          <div className="scratch-message" aria-live="polite" aria-hidden={!revealed}>
+            <span className="scratch-spark" aria-hidden="true" />
+            <p>Hamara ghar bhi banne wala hai… shaadi wala ghar!</p>
+            <strong>Save the Date — 9 February 2027.</strong>
+          </div>
+          {!revealed && (
+            <canvas
+              ref={canvasRef}
+              className="scratch-canvas"
+              aria-label="Scratch this surface to reveal the wedding announcement"
+              onPointerDown={(event) => {
+                event.currentTarget.setPointerCapture(event.pointerId);
+                scratch(event);
+              }}
+              onPointerMove={scratch}
+              onPointerUp={() => undefined}
+            />
+          )}
+          {!revealed && <span className="scratch-hint">Scratch to reveal</span>}
+          <div className="scratch-card-corner" aria-hidden="true">A + S</div>
+        </div>
+        <button className="reveal-button" onClick={reveal} aria-label="Reveal the wedding announcement">
+          {revealed ? "Announcement revealed" : "Reveal announcement"}
+          {!revealed && <ArrowRight size={16} />}
+        </button>
+      </section>
+
+      <section id="events" className="events-section">
+        <div className="section-wrap events-inner">
+          <div className="events-heading">
+            <p className="eyebrow">Save these days</p>
+            <h2>Four gatherings.<br /><em>One joyful beginning.</em></h2>
+            <p>Join us for the rituals, the music, and all the little moments in between.</p>
+            <div className="calendar-mark"><CalendarDays size={22} /><span>February<br />2027</span></div>
+          </div>
+          <div className="event-list">
+            {events.map((event) => (
+              <article className={`event-row ${event.name === "Wedding" ? "event-row--wedding" : ""}`} key={event.name}>
+                <span className="event-number">{event.number}</span>
+                <div className="event-main">
+                  <h3>{event.name}</h3>
+                  <p>{event.day}</p>
+                </div>
+                <time>{event.time}</time>
+                <span className="event-dot" aria-hidden="true" />
+              </article>
+            ))}
+            <p className="timezone-note">All timings are India local time (IST).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="album" ref={albumRef} className="album-section section-wrap" tabIndex={0}
+        aria-label="Roka album. Use left and right arrow keys to turn pages."
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") { event.preventDefault(); turnPage(1); }
+          if (event.key === "ArrowLeft") { event.preventDefault(); turnPage(-1); }
+        }}
+        onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
+        onTouchEnd={(event) => {
+          const start = touchStartX.current;
+          const end = event.changedTouches[0]?.clientX;
+          if (start !== null && end !== undefined && Math.abs(end - start) > 48) turnPage(end < start ? 1 : -1);
+          touchStartX.current = null;
+        }}>
+        <div className="album-title">
+          <div><p className="eyebrow">A keepsake in the making</p><h2>The Roka <em>album</em></h2></div>
+          <p>Little glimpses from the day our families became one.</p>
+        </div>
+        <div className="album-book">
+          <div className="book-spine" aria-hidden="true" />
+          <div className="book-page book-page--left" aria-hidden="true"><span>ANKITA &amp; SHIVAM</span><i>Roka • Our story</i></div>
+          <div className="book-page book-page--right">
+            <AnimatePresence mode="wait">
+              <motion.div
+                className="album-page-content"
+                key={page}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 15, x: 14 }}
+                animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -12, x: -12 }}
+                transition={transition}
+              >
+                {albumPages[page].kind === "photo" ? (
+                  <figure className="album-photo">
+                    <img src={photo} alt="Ankita and Shivam together, captured as a keepsake" />
+                    <figcaption><strong>{albumPages[page].label}</strong><span>{albumPages[page].detail}</span></figcaption>
+                  </figure>
+                ) : (
+                  <div className="album-placeholder">
+                    <div className="placeholder-frame"><span className="placeholder-monogram">A <i>&amp;</i> S</span><span className="placeholder-rule" /><span className="placeholder-caption">A memory, soon</span></div>
+                    <p>One page, patiently waiting for its photograph.</p>
+                    <small>{albumPages[page].file}</small>
+                  </div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+            <span className="page-number">{String(page + 1).padStart(2, "0")} <i>/</i> {String(albumPages.length).padStart(2, "0")}</span>
+          </div>
+        </div>
+        <div className="album-controls">
+          <button onClick={() => turnPage(-1)} aria-label="Previous album page"><ChevronLeft size={19} /><span>Previous</span></button>
+          <span className="album-instruction">Swipe or use ← → to turn the page</span>
+          <button onClick={() => turnPage(1)} aria-label="Next album page"><span>Next</span><ChevronRight size={19} /></button>
+        </div>
+        <p className="album-note">The Roka photographs are not in the shared files yet: image_1792233498001.png, image_1792233543596.png, image_1792233556884.png, image_1792233583297.png, image_1792233597748.png, image_1792233622766.png, and image_1792233659105.png. Their pages are saved here for when they arrive.</p>
+      </section>
+
+      <section id="location" className="location-section">
+        <div className="location-wrap">
+          <div className="location-copy">
+            <p className="eyebrow">We’ll meet you there</p>
+            <h2>Kanpur, with<br /><em>all our love.</em></h2>
+            <div className="location-address">
+              <MapPin size={19} />
+              <address><strong>SR GALAXY</strong><br />Taudhakpur Rd, Naubasta<br />Kanpur, Uttar Pradesh 208021</address>
+            </div>
+            <a className="directions-link" href={directionsUrl} target="_blank" rel="noreferrer">
+              Get Directions <ArrowRight size={17} />
+            </a>
+          </div>
+          <div className="location-card">
+            <div className="location-card-top"><span>FIND YOUR WAY</span><span>26°25′ N · 80°20′ E</span></div>
+            <div className="qr-frame">
+              <QRCodeSVG value={directionsUrl} size={184} bgColor="#fffaf3" fgColor="#542b35" level="H" includeMargin />
+            </div>
+            <p>Scan now for location</p>
+            <span className="location-card-bottom">SR GALAXY · KANPUR</span>
+          </div>
+        </div>
+      </section>
+
+      <footer className="closing-section">
+        <div className="closing-ornament" aria-hidden="true" />
+        <p className="eyebrow">With our families</p>
+        <p className="closing-script">We can’t wait to celebrate with you.</p>
+        <p className="closing-names">ANKITA <span>&amp;</span> SHIVAM</p>
+        <button className="footer-share" onClick={shareInvitation}>{shared ? "Invitation link ready" : "Share this invitation"} <Share2 size={15} /></button>
+        <p className="footer-date">7 — 9 FEBRUARY 2027 <i>·</i> KANPUR</p>
+      </footer>
+    </main>
   );
 }

@@ -61,6 +61,10 @@
 .share-button { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(84,43,53,.21); background: rgba(252,248,240,.62); border-radius: 99px; padding: 10px 15px; color: var(--wine); font-size: .72rem; letter-spacing: .04em; cursor: pointer; transition: background .2s ease, transform .2s ease; }
 .share-button:hover, .footer-share:hover { background: var(--ivory-light); transform: translateY(-2px); }
 
+.bg-radial-gradient {
+  background: radial-gradient(ellipse at 50% 44%, #fcf8f2 0, #f8f1e6 48%, #eddcd7 100%);
+}
+
 .cover-section { min-height: 100svh; position: relative; display: grid; place-items: center; padding: 70px 20px 36px; background: radial-gradient(ellipse at 50% 44%, #fcf7ef 0, #f7efe4 47%, #eedbd6 100%); overflow: hidden; }
 .cover-section::before, .cover-section::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(185,148,91,.32); border-radius: 50%; width: min(88vw, 900px); height: min(88vw, 900px); }
 .cover-section::after { width: min(75vw, 760px); height: min(75vw, 760px); border-color: rgba(170,89,104,.13); }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MusicPlayer } from "@/components/MusicPlayer";
+import { WaxSealEnvelope } from "@/components/WaxSealEnvelope";
+import { CountdownTimer } from "@/components/CountdownTimer";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
@@ -108,38 +110,49 @@ export default function Home() {
         </button>
       </header>
 
-      <section id="top" className={`cover-section ${opened ? "cover-section--opened" : ""}`}>
-        <div className="cover-ornament cover-ornament--left" aria-hidden="true" />
-        <div className="cover-ornament cover-ornament--right" aria-hidden="true" />
-        <div className="cover-frame">
-          {opened && (
-            <motion.div
-              className="cover-open-flap"
-              aria-hidden="true"
-              initial={{ rotateY: 0 }}
-              animate={{ rotateY: -180 }}
-              transition={transition}
-            />
-          )}
-          <p className="eyebrow cover-kicker">A family celebration • Kanpur</p>
+      <section id="top" className="min-h-[100svh] relative flex flex-col justify-center items-center px-4 py-16 overflow-hidden bg-radial-gradient">
+        {/* Subtle decorative concentric rings */}
+        <div className="absolute pointer-events-none rounded-full border border-[#c59b5d]/20 w-[92vw] max-w-[880px] h-[92vw] max-h-[880px]" />
+        <div className="absolute pointer-events-none rounded-full border border-[#ba5f73]/15 w-[76vw] max-w-[720px] h-[76vw] max-h-[720px]" />
+
+        <div className="w-full max-w-[560px] z-10 my-auto">
+          <WaxSealEnvelope onOpen={() => setOpened(true)} isOpened={opened} />
+        </div>
+
+        <div className="cover-bottom-note">
+          <span>Scroll to unfold</span>
+          <span className="scroll-line" />
+        </div>
+      </section>
+
+      {/* Expanded Wedding Card Showcase with Countdown */}
+      <section id="card-details" className="section-wrap pt-12 pb-6 text-center">
+        <motion.div 
+          className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 border border-[#dfbe7f]/50 bg-gradient-to-b from-[#fdfaf5] via-[#faf3ec] to-[#f7ece4] shadow-[0_20px_50px_rgba(83,35,47,0.08)] relative overflow-hidden"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          {/* Corner gold diamond ornaments */}
+          <span className="absolute top-3 left-3 w-2.5 h-2.5 border border-[#c59b5d] rotate-45" />
+          <span className="absolute top-3 right-3 w-2.5 h-2.5 border border-[#c59b5d] rotate-45" />
+          <span className="absolute bottom-3 left-3 w-2.5 h-2.5 border border-[#c59b5d] rotate-45" />
+          <span className="absolute bottom-3 right-3 w-2.5 h-2.5 border border-[#c59b5d] rotate-45" />
+
+          <p className="eyebrow cover-kicker">A Family Celebration • Kanpur</p>
           <div className="cover-flourish" aria-hidden="true"><span /><b /><span /></div>
           <p className="cover-intro">With the blessings of our families</p>
           <h1 className="cover-names">Ankita <em>&amp;</em><br className="mobile-break" /> Shivam</h1>
           <p className="cover-date">9 February 2027 <i>·</i> Kanpur</p>
           <div className="cover-rule"><span /></div>
-          <p className="cover-blessing">Together with our families, we invite you<br className="desktop-break" /> to be part of the beginning of forever.</p>
-          {!opened ? (
-            <button className="open-invitation" onClick={() => setOpened(true)}>
-              <span>Tap to open invitation</span><ArrowRight size={17} />
-            </button>
-          ) : (
-            <a className="open-invitation open-invitation--opened" href="#scratch">
-              <span>Read our invitation</span><ArrowDown size={16} />
-            </a>
-          )}
-          <p className="cover-footnote">A keepsake made with love</p>
-        </div>
-        <div className="cover-bottom-note"><span>Scroll to unfold</span><span className="scroll-line" /></div>
+          <p className="cover-blessing max-w-lg mx-auto">
+            Together with our families, we invite you to celebrate our union and be part of the beginning of forever.
+          </p>
+
+          {/* Live Countdown */}
+          <CountdownTimer />
+        </motion.div>
       </section>
 
       <section className="welcome-section section-wrap">

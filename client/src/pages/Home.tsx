@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import confetti from "canvas-confetti";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import { WaxSealEnvelope } from "@/components/WaxSealEnvelope";
 import { CountdownTimer } from "@/components/CountdownTimer";
-import { ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2, Sparkles } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import rokaPortrait from "@/assets/album/roka_couple_portrait.jpg";
 import rokaHands from "@/assets/album/roka_holding_hands.jpg";
@@ -57,53 +58,136 @@ export default function Home() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const albumRef = useRef<HTMLElement>(null);
   const touchStartX = useRef<number | null>(null);
+  const isScratching = useRef(false);
+  const scratchedCount = useRef(0);
   const reducedMotion = useReducedMotion();
   const transition = reducedMotion ? { duration: 0.01 } : { duration: 0.65, ease: [0.22, 0.7, 0.25, 1] as const };
   const invitationUrl = typeof window !== "undefined" ? window.location.href : "";
 
   useEffect(() => {
+    if (!opened || revealed) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const resize = () => {
+
+    const paintFoil = () => {
       const bounds = canvas.getBoundingClientRect();
       const ratio = window.devicePixelRatio || 1;
-      canvas.width = Math.max(1, Math.round(bounds.width * ratio));
-      canvas.height = Math.max(1, Math.round(bounds.height * ratio));
+      const width = Math.max(1, Math.round(bounds.width));
+      const height = Math.max(1, Math.round(bounds.height));
+
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      // Luxurious Rose-Wine Metallic Foil Gradient
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0, "#a84c60");
+      grad.addColorStop(0.25, "#c57384");
+      grad.addColorStop(0.5, "#9c4255");
+      grad.addColorStop(0.75, "#c97e8e");
+      grad.addColorStop(1, "#833142");
+
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#a94d60";
-      ctx.fillRect(0, 0, bounds.width, bounds.height);
-      ctx.fillStyle = "rgba(255,246,231,.16)";
-      for (let i = 0; i < 110; i++) {
-        const x = (i * 97) % Math.max(1, bounds.width);
-        const y = (i * 53) % Math.max(1, bounds.height);
-        ctx.fillRect(x, y, 1.5, 1.5);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Gold shimmer dust particles
+      ctx.fillStyle = "rgba(255, 238, 205, 0.32)";
+      for (let i = 0; i < 220; i++) {
+        const x = (i * 79) % width;
+        const y = (i * 47) % height;
+        const size = (i % 3) + 1;
+        ctx.fillRect(x, y, size, size);
       }
+
+      // Ornate inner gold foil border
+      ctx.strokeStyle = "rgba(235, 205, 150, 0.55)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(12, 12, width - 24, height - 24);
+
+      // Scratch callout text
+      ctx.fillStyle = "#fff8f0";
+      ctx.font = "italic 500 17px 'Playfair Display', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(45, 15, 22, 0.65)";
+      ctx.shadowBlur = 8;
+      ctx.fillText("✨ Scratch with finger or cursor to reveal ✨", width / 2, height / 2);
+      ctx.shadowBlur = 0;
     };
-    resize();
-    const observer = new ResizeObserver(resize);
+
+    const timer = setTimeout(paintFoil, 80);
+    const observer = new ResizeObserver(() => paintFoil());
     observer.observe(canvas);
-    return () => observer.disconnect();
-  }, []);
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [opened, revealed]);
 
   const scratch = (event: PointerEvent<HTMLCanvasElement>) => {
-    if (revealed || event.buttons === 0) return;
+    if (revealed || !isScratching.current) return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
     const bounds = canvas.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+
     context.globalCompositeOperation = "destination-out";
     context.beginPath();
-    context.arc(event.clientX - bounds.left, event.clientY - bounds.top, 25, 0, Math.PI * 2);
+    context.arc(x, y, 32, 0, Math.PI * 2);
     context.fill();
+
+    scratchedCount.current += 1;
+    if (scratchedCount.current > 30) {
+      reveal();
+    }
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
+    if (revealed) return;
+    isScratching.current = true;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // safe fallback
+    }
+    scratch(event);
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLCanvasElement>) => {
+    isScratching.current = false;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // safe fallback
+    }
   };
 
   const reveal = () => {
+    if (revealed) return;
     setRevealed(true);
-    const context = canvasRef.current?.getContext("2d");
-    if (context && canvasRef.current) context.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (context && canvas) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    try {
+      confetti({
+        particleCount: 70,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ["#d4af37", "#ba5f73", "#fcf5ec", "#e87a90"]
+      });
+    } catch {
+      // safe fallback
+    }
   };
 
   const turnPage = (direction: number) => setPage((current) => (current + direction + albumPages.length) % albumPages.length);
@@ -228,15 +312,13 @@ export default function Home() {
               ref={canvasRef}
               className="scratch-canvas"
               aria-label="Scratch this surface to reveal the wedding announcement"
-              onPointerDown={(event) => {
-                event.currentTarget.setPointerCapture(event.pointerId);
-                scratch(event);
-              }}
+              onPointerDown={handlePointerDown}
               onPointerMove={scratch}
-              onPointerUp={() => undefined}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+              onPointerCancel={handlePointerUp}
             />
           )}
-          {!revealed && <span className="scratch-hint">Scratch to reveal</span>}
           <div className="scratch-card-corner" aria-hidden="true">A + S</div>
         </div>
         <button className="reveal-button" onClick={reveal} aria-label="Reveal the wedding announcement">

@@ -9,12 +9,14 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // Initialize OpenAI client
-  // Note: Env vars are automatically set by the Replit AI Integration
-  const openai = new OpenAI({
-    apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
-    baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
-  });
+  const apiKey =
+    process.env.AI_INTEGRATIONS_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
+  const openai = apiKey
+    ? new OpenAI({
+        apiKey,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+      })
+    : null;
 
   // Wishes Routes
   app.get(api.wishes.get.path, async (req, res) => {
@@ -57,17 +59,29 @@ I love you my love, tu hi mera duniya bhar ka yaar.`;
     try {
       const { topic, tone } = api.ai.generatePoem.input.parse(req.body);
 
-      const prompt = `Write a short, ${tone} birthday poem for my fiancé about: ${topic}. 
-      Keep it sweet, rhyming, and under 10 lines.`;
+      if (openai) {
+        const prompt = `Write a short, ${tone} birthday poem for my fiancé about: ${topic}. 
+        Keep it sweet, rhyming, and under 10 lines.`;
 
-      const response = await openai.chat.completions.create({
-        model: "gpt-5.1", // Using the model recommended in the blueprint
-        messages: [{ role: "user", content: prompt }],
-        max_completion_tokens: 200, // Using max_completion_tokens as per blueprint guidelines
-      });
+        const response = await openai.chat.completions.create({
+          model: "gpt-5.1", // Using the model recommended in the blueprint
+          messages: [{ role: "user", content: prompt }],
+          max_completion_tokens: 200, // Using max_completion_tokens as per blueprint guidelines
+        });
 
-      const poem = response.choices[0].message.content || "Roses are red, violets are blue, happy birthday to you!";
-      
+        const poem =
+          response.choices[0].message.content ||
+          "Roses are red, violets are blue, happy birthday to you!";
+
+        return res.json({ poem });
+      }
+
+      const poem = `On this special day so bright and true,
+Sending warmest birthday wishes straight to you!
+With every smile and laugh you share,
+May joy and sweetness fill the air.
+Happy Birthday! 🎉✨`;
+
       res.json({ poem });
     } catch (error) {
       console.error("AI Generation Error:", error);

@@ -3,52 +3,42 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import { WaxSealEnvelope } from "@/components/WaxSealEnvelope";
 import { CountdownTimer } from "@/components/CountdownTimer";
-import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import photo1 from "@/assets/album/couple_original.jpg";
-import photo2 from "@/assets/album/roka_ceremony.jpg";
-import photo3 from "@/assets/album/haldi_moments.jpg";
-import photo4 from "@/assets/album/mehndi_magic.jpg";
-import photo5 from "@/assets/album/sangeet_dance.jpg";
-import photo6 from "@/assets/album/royal_evening.jpg";
+import rokaPortrait from "@/assets/album/roka_couple_portrait.jpg";
+import rokaHands from "@/assets/album/roka_holding_hands.jpg";
+import rokaSitting from "@/assets/album/roka_ceremony_sitting.jpg";
+import rokaFamily from "@/assets/album/roka_family_blessings.jpg";
 
 const directionsUrl = "https://maps.app.goo.gl/v5Souo1SjoUYkH4N7";
 const albumPages = [
   {
-    image: photo1,
-    title: "A Gentle Beginning",
-    detail: "The very first quiet moment when our paths aligned into one forever.",
-    tag: "First Chapter",
-  },
-  {
-    image: photo2,
+    image: rokaPortrait,
     title: "The Roka Ceremony",
-    detail: "A sacred vow and exchange of rings, blessed by our loved ones.",
-    tag: "Auspicious Vows",
+    detail: "Ankita & Shivam smiling together under the blooms, beginning our forever.",
+    tag: "Our Beginning",
+    objectPosition: "center 22%",
   },
   {
-    image: photo3,
-    title: "Haldi Sunshine",
-    detail: "Marigold petals, fragrant turmeric, and radiant laughter all around.",
-    tag: "Golden Hues",
+    image: rokaHands,
+    title: "Hand in Hand, Forever",
+    detail: "Two souls, sacred mehendi, and an unbroken promise held close.",
+    tag: "Sacred Bond",
+    objectPosition: "center 60%",
   },
   {
-    image: photo4,
-    title: "Mehndi Harmony",
-    detail: "Intricate bridal henna painted with heartfelt wishes and deep affection.",
-    tag: "Art of Love",
+    image: rokaSitting,
+    title: "Auspicious Rituals",
+    detail: "Blessed with the ceremonial red chunari, sacred coconut, and traditional shagun.",
+    tag: "Ceremony",
+    objectPosition: "center 30%",
   },
   {
-    image: photo5,
-    title: "Sangeet & Starlight",
-    detail: "Music, joyful rhythm, and dancing under fairy-lit chandeliers.",
-    tag: "Celebration",
-  },
-  {
-    image: photo6,
-    title: "Royal Twilight",
-    detail: "Counting down every second to February 9th, 2027 in Kanpur.",
-    tag: "Forever Yours",
+    image: rokaFamily,
+    title: "Two Families, One Heart",
+    detail: "Parents and elders gathered around to shower unconditional love and blessings.",
+    tag: "Family Blessings",
+    objectPosition: "center 48%",
   },
 ];
 const events = [
@@ -60,6 +50,7 @@ const events = [
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
+  const [albumOpen, setAlbumOpen] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [page, setPage] = useState(0);
   const [shared, setShared] = useState(false);
@@ -296,46 +287,129 @@ export default function Home() {
           <div><p className="eyebrow">A keepsake in the making</p><h2>The Roka <em>album</em></h2></div>
           <p>Little glimpses from the day our families became one.</p>
         </div>
-        <div className="album-book">
-          <div className="book-spine" aria-hidden="true" />
-          <div className="book-page book-page--left" aria-hidden="true"><span>ANKITA &amp; SHIVAM</span><i>Roka • Our story</i></div>
-          <div className="book-page book-page--right">
-            <AnimatePresence mode="wait">
-              <motion.div
-                className="album-page-content"
-                key={page}
-                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 15, x: 14 }}
-                animate={{ opacity: 1, rotateY: 0, x: 0 }}
-                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -12, x: -12 }}
-                transition={transition}
+
+        <AnimatePresence mode="wait">
+          {!albumOpen ? (
+            <motion.div
+              key="closed-album"
+              className="album-closed-wrapper"
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92, rotateY: -15 }}
+              transition={{ duration: 0.55, ease: [0.22, 0.7, 0.25, 1] }}
+            >
+              <button
+                type="button"
+                className="album-closed-cover"
+                onClick={() => setAlbumOpen(true)}
+                aria-label="Tap to open the Roka photo album"
               >
-                <figure className="album-photo">
-                  <div className="album-photo-frame">
-                    <motion.img
-                      key={albumPages[page].image}
-                      src={albumPages[page].image}
-                      alt={`${albumPages[page].title} - Ankita & Shivam`}
-                      initial={{ scale: 1.1, opacity: 0.85 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.9, ease: [0.22, 0.7, 0.25, 1] }}
-                    />
-                    <span className="album-moment-tag">{albumPages[page].tag}</span>
+                <div className="album-spine-edge" aria-hidden="true" />
+                <div className="album-cover-emboss">
+                  <div className="album-cover-header">
+                    <span className="album-cover-eyebrow">A FAMILY KEEPSAKE</span>
+                    <span className="album-cover-monogram">A <i>&amp;</i> S</span>
                   </div>
-                  <figcaption>
-                    <strong>{albumPages[page].title}</strong>
-                    <span>{albumPages[page].detail}</span>
-                  </figcaption>
-                </figure>
-              </motion.div>
-            </AnimatePresence>
-            <span className="page-number">{String(page + 1).padStart(2, "0")} <i>/</i> {String(albumPages.length).padStart(2, "0")}</span>
-          </div>
-        </div>
-        <div className="album-controls">
-          <button onClick={() => turnPage(-1)} aria-label="Previous album page"><ChevronLeft size={19} /><span>Previous</span></button>
-          <span className="album-instruction">Swipe or use ← → to turn the page</span>
-          <button onClick={() => turnPage(1)} aria-label="Next album page"><span>Next</span><ChevronRight size={19} /></button>
-        </div>
+
+                  <div className="album-cover-center">
+                    <span className="album-cover-rule" />
+                    <h3 className="album-cover-title">The Roka Album</h3>
+                    <p className="album-cover-quote">“Where our forever began”</p>
+                    <span className="album-cover-date">Kanpur • With Our Families</span>
+                    <span className="album-cover-rule" />
+                  </div>
+
+                  <div className="album-cover-cta">
+                    <span className="album-cta-pill">
+                      <BookOpen size={16} />
+                      <span>Tap to Open Album</span>
+                    </span>
+                    <small>4 Cherished Memories Inside</small>
+                  </div>
+                </div>
+              </button>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="open-album"
+              className="album-open-wrapper"
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, rotateY: 15 }}
+              animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.6, ease: [0.22, 0.7, 0.25, 1] }}
+            >
+              <div className="album-top-bar">
+                <button
+                  type="button"
+                  className="album-close-btn"
+                  onClick={() => setAlbumOpen(false)}
+                  aria-label="Close album"
+                >
+                  <BookOpen size={13} />
+                  <span>Close Album</span>
+                </button>
+                <div className="album-dots">
+                  {albumPages.map((_, i) => (
+                    <button
+                      key={i}
+                      className={`album-dot ${i === page ? "active" : ""}`}
+                      onClick={() => setPage(i)}
+                      aria-label={`Go to memory ${i + 1}`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="album-book">
+                <div className="book-spine" aria-hidden="true" />
+                <div className="book-page book-page--left" aria-hidden="true">
+                  <span>ANKITA &amp; SHIVAM</span>
+                  <i>Roka • Our story</i>
+                  <small className="book-page-date">9 February 2027</small>
+                </div>
+                <div className="book-page book-page--right">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      className="album-page-content"
+                      key={page}
+                      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 15, x: 14 }}
+                      animate={{ opacity: 1, rotateY: 0, x: 0 }}
+                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -12, x: -12 }}
+                      transition={transition}
+                    >
+                      <figure className="album-photo">
+                        <div className="album-photo-frame">
+                          <motion.img
+                            key={albumPages[page].image}
+                            src={albumPages[page].image}
+                            alt={`${albumPages[page].title} - Ankita & Shivam`}
+                            style={{ objectPosition: albumPages[page].objectPosition || "center 25%" }}
+                            initial={{ scale: 1.1, opacity: 0.85 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            transition={{ duration: 0.9, ease: [0.22, 0.7, 0.25, 1] }}
+                          />
+                          <span className="album-moment-tag">{albumPages[page].tag}</span>
+                        </div>
+                        <figcaption>
+                          <strong>{albumPages[page].title}</strong>
+                          <span>{albumPages[page].detail}</span>
+                        </figcaption>
+                      </figure>
+                    </motion.div>
+                  </AnimatePresence>
+                  <span className="page-number">{String(page + 1).padStart(2, "0")} <i>/</i> {String(albumPages.length).padStart(2, "0")}</span>
+                </div>
+              </div>
+
+              <div className="album-controls">
+                <button onClick={() => turnPage(-1)} aria-label="Previous album page"><ChevronLeft size={19} /><span>Previous</span></button>
+                <span className="album-instruction">Swipe or use buttons to turn</span>
+                <button onClick={() => turnPage(1)} aria-label="Next album page"><span>Next</span><ChevronRight size={19} /></button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <p className="album-note">Turn the pages to relive every chapter of our celebration — leading to the sacred vows on 9 February 2027.</p>
       </section>
 

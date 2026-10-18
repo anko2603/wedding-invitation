@@ -99,8 +99,18 @@ export default function Home() {
     }
   };
 
+  const handleOpenInvitation = () => {
+    setOpened(true);
+    setTimeout(() => {
+      const cardEl = document.getElementById("card-details");
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }, 1200);
+  };
+
   return (
-    <main className="invitation-shell min-h-[100dvh] overflow-hidden">
+    <main className={`invitation-shell ${!opened ? "h-[100svh] overflow-hidden" : "min-h-[100dvh] overflow-x-hidden"}`}>
       <MusicPlayer autoPlay={opened} />
       <header className="site-bar">
         <a className="wordmark" href="#top" aria-label="Ankita and Shivam, back to beginning">A <span>&</span> S</a>
@@ -116,17 +126,29 @@ export default function Home() {
         <div className="absolute pointer-events-none rounded-full border border-[#ba5f73]/15 w-[76vw] max-w-[720px] h-[76vw] max-h-[720px]" />
 
         <div className="w-full max-w-[560px] z-10 my-auto">
-          <WaxSealEnvelope onOpen={() => setOpened(true)} isOpened={opened} />
+          <WaxSealEnvelope onOpen={handleOpenInvitation} isOpened={opened} />
         </div>
 
-        <div className="cover-bottom-note">
-          <span>Scroll to unfold</span>
-          <span className="scroll-line" />
-        </div>
+        {opened && (
+          <motion.div 
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="cover-bottom-note"
+          >
+            <span>Scroll to explore</span>
+            <span className="scroll-line" />
+          </motion.div>
+        )}
       </section>
 
-      {/* Expanded Wedding Card Showcase with Countdown */}
-      <section id="card-details" className="section-wrap pt-12 pb-6 text-center">
+      {opened && (
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {/* Expanded Wedding Card Showcase with Countdown */}
+          <section id="card-details" className="section-wrap pt-12 pb-6 text-center">
         <motion.div 
           className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 border border-[#dfbe7f]/50 bg-gradient-to-b from-[#fdfaf5] via-[#faf3ec] to-[#f7ece4] shadow-[0_20px_50px_rgba(83,35,47,0.08)] relative overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
@@ -311,6 +333,8 @@ export default function Home() {
         <button className="footer-share" onClick={shareInvitation}>{shared ? "Invitation link ready" : "Share this invitation"} <Share2 size={15} /></button>
         <p className="footer-date">7 — 9 FEBRUARY 2027 <i>·</i> KANPUR</p>
       </footer>
+        </motion.div>
+      )}
     </main>
   );
 }

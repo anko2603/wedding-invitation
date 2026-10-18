@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import { Play, Pause, Music, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 
-import songPath from "@/assets/song.mp3";
+import songPath from "@/assets/vivah_song.mp3";
 
 export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -65,7 +65,7 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
         </div>
         
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-primary">A song for us</span>
+          <span className="text-xs font-bold text-primary">Vivah • Milan Abhi Aadha Adhura</span>
           <span className="text-[10px] text-muted-foreground">{isPlaying ? "Playing" : "Paused"}</span>
         </div>
 

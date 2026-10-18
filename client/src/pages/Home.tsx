@@ -5,18 +5,51 @@ import { WaxSealEnvelope } from "@/components/WaxSealEnvelope";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { ArrowDown, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, MapPin, Share2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import photo from "@assets/stock_images/WhatsApp_Image_2026-01-13_at_5.50.32_PM_1768306809415.jpeg";
+import photo1 from "@/assets/album/couple_original.jpg";
+import photo2 from "@/assets/album/roka_ceremony.jpg";
+import photo3 from "@/assets/album/haldi_moments.jpg";
+import photo4 from "@/assets/album/mehndi_magic.jpg";
+import photo5 from "@/assets/album/sangeet_dance.jpg";
+import photo6 from "@/assets/album/royal_evening.jpg";
 
 const directionsUrl = "https://maps.app.goo.gl/v5Souo1SjoUYkH4N7";
 const albumPages = [
-  { kind: "photo" as const, label: "A little moment", detail: "A beginning, held close." },
-  { kind: "placeholder" as const, file: "image_1792233498001.png" },
-  { kind: "placeholder" as const, file: "image_1792233543596.png" },
-  { kind: "placeholder" as const, file: "image_1792233556884.png" },
-  { kind: "placeholder" as const, file: "image_1792233583297.png" },
-  { kind: "placeholder" as const, file: "image_1792233597748.png" },
-  { kind: "placeholder" as const, file: "image_1792233622766.png" },
-  { kind: "placeholder" as const, file: "image_1792233659105.png" },
+  {
+    image: photo1,
+    title: "A Gentle Beginning",
+    detail: "The very first quiet moment when our paths aligned into one forever.",
+    tag: "First Chapter",
+  },
+  {
+    image: photo2,
+    title: "The Roka Ceremony",
+    detail: "A sacred vow and exchange of rings, blessed by our loved ones.",
+    tag: "Auspicious Vows",
+  },
+  {
+    image: photo3,
+    title: "Haldi Sunshine",
+    detail: "Marigold petals, fragrant turmeric, and radiant laughter all around.",
+    tag: "Golden Hues",
+  },
+  {
+    image: photo4,
+    title: "Mehndi Harmony",
+    detail: "Intricate bridal henna painted with heartfelt wishes and deep affection.",
+    tag: "Art of Love",
+  },
+  {
+    image: photo5,
+    title: "Sangeet & Starlight",
+    detail: "Music, joyful rhythm, and dancing under fairy-lit chandeliers.",
+    tag: "Celebration",
+  },
+  {
+    image: photo6,
+    title: "Royal Twilight",
+    detail: "Counting down every second to February 9th, 2027 in Kanpur.",
+    tag: "Forever Yours",
+  },
 ];
 const events = [
   { name: "Haldi", day: "7 February 2027", time: "5:00 PM–11:00 PM", number: "01" },
@@ -276,18 +309,23 @@ export default function Home() {
                 exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -12, x: -12 }}
                 transition={transition}
               >
-                {albumPages[page].kind === "photo" ? (
-                  <figure className="album-photo">
-                    <img src={photo} alt="Ankita and Shivam together, captured as a keepsake" />
-                    <figcaption><strong>{albumPages[page].label}</strong><span>{albumPages[page].detail}</span></figcaption>
-                  </figure>
-                ) : (
-                  <div className="album-placeholder">
-                    <div className="placeholder-frame"><span className="placeholder-monogram">A <i>&amp;</i> S</span><span className="placeholder-rule" /><span className="placeholder-caption">A memory, soon</span></div>
-                    <p>One page, patiently waiting for its photograph.</p>
-                    <small>{albumPages[page].file}</small>
+                <figure className="album-photo">
+                  <div className="album-photo-frame">
+                    <motion.img
+                      key={albumPages[page].image}
+                      src={albumPages[page].image}
+                      alt={`${albumPages[page].title} - Ankita & Shivam`}
+                      initial={{ scale: 1.1, opacity: 0.85 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.9, ease: [0.22, 0.7, 0.25, 1] }}
+                    />
+                    <span className="album-moment-tag">{albumPages[page].tag}</span>
                   </div>
-                )}
+                  <figcaption>
+                    <strong>{albumPages[page].title}</strong>
+                    <span>{albumPages[page].detail}</span>
+                  </figcaption>
+                </figure>
               </motion.div>
             </AnimatePresence>
             <span className="page-number">{String(page + 1).padStart(2, "0")} <i>/</i> {String(albumPages.length).padStart(2, "0")}</span>
@@ -298,7 +336,7 @@ export default function Home() {
           <span className="album-instruction">Swipe or use ← → to turn the page</span>
           <button onClick={() => turnPage(1)} aria-label="Next album page"><span>Next</span><ChevronRight size={19} /></button>
         </div>
-        <p className="album-note">The Roka photographs are not in the shared files yet: image_1792233498001.png, image_1792233543596.png, image_1792233556884.png, image_1792233583297.png, image_1792233597748.png, image_1792233622766.png, and image_1792233659105.png. Their pages are saved here for when they arrive.</p>
+        <p className="album-note">Turn the pages to relive every chapter of our celebration — leading to the sacred vows on 9 February 2027.</p>
       </section>
 
       <section id="location" className="location-section">

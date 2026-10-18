@@ -151,10 +151,14 @@
 .book-page--right { border: 1px solid #e2d6c5; overflow: hidden; background: #fbf7ee; }
 .book-spine { position: absolute; z-index: 2; width: 17px; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, rgba(109,68,64,.13), rgba(255,255,255,.65) 44%, rgba(109,68,64,.12)); }
 .album-page-content { position: absolute; inset: 0; transform-origin: left center; backface-visibility: hidden; }
-.album-photo { height: 100%; margin: 0; padding: 19px 24px 62px; display: flex; flex-direction: column; background: #fcf8ef; }
-.album-photo img { width: 100%; min-height: 0; flex: 1; object-fit: cover; object-position: center 40%; filter: saturate(.79) sepia(.08); }
-.album-photo figcaption { display: flex; flex-direction: column; gap: 4px; padding: 14px 2px 0; color: var(--wine); }
-.album-photo figcaption strong { font: 400 1.12rem var(--font-serif); }.album-photo figcaption span { color: #8c7374; font: italic 400 .76rem var(--font-serif); }
+.album-photo { height: 100%; margin: 0; padding: 16px 18px 44px; display: flex; flex-direction: column; background: #fdfaf5; position: relative; }
+.album-photo-frame { position: relative; width: 100%; flex: 1; min-height: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 8px 24px rgba(84,43,53,0.1); border: 1px solid rgba(185,148,91,0.3); }
+.album-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1); display: block; }
+.album-photo:hover img { transform: scale(1.06); }
+.album-moment-tag { position: absolute; top: 12px; right: 12px; padding: 4px 10px; font: 500 .56rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; background: rgba(68, 30, 39, 0.78); backdrop-filter: blur(8px); color: #fff7ee; border-radius: 999px; border: 1px solid rgba(226, 203, 153, 0.5); box-shadow: 0 4px 12px rgba(0,0,0,0.18); pointer-events: none; z-index: 2; }
+.album-photo figcaption { display: flex; flex-direction: column; gap: 3px; padding: 11px 4px 0; color: var(--wine); }
+.album-photo figcaption strong { font: 600 1.05rem var(--font-serif); color: var(--wine); letter-spacing: .02em; }
+.album-photo figcaption span { color: #8c7374; font: italic 400 .82rem var(--font-serif); line-height: 1.4; }
 .album-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 32px; text-align: center; color: #80696b; }
 .placeholder-frame { width: min(90%, 300px); aspect-ratio: 1.05; border: 1px solid rgba(185,148,91,.58); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(ellipse at center, rgba(236,215,211,.28), transparent 70%); position: relative; }
 .placeholder-monogram { font: 400 3.6rem/1 var(--font-script); color: var(--wine); }.placeholder-monogram i { color: var(--gold); font: italic 400 1.2rem var(--font-serif); vertical-align: middle; padding: 0 0.15em; }

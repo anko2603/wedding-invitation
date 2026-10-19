@@ -228,7 +228,7 @@ export default function Home() {
         </button>
       </header>
 
-      <section id="top" className="min-h-[100svh] relative flex flex-col justify-center items-center px-4 py-16 overflow-hidden bg-radial-gradient">
+      <section id="top" className="min-h-[100svh] relative flex flex-col justify-center items-center px-3 sm:px-4 py-12 sm:py-16 overflow-hidden bg-radial-gradient">
         {/* Subtle decorative concentric rings */}
         <div className="absolute pointer-events-none rounded-full border border-[#c59b5d]/20 w-[92vw] max-w-[880px] h-[92vw] max-h-[880px]" />
         <div className="absolute pointer-events-none rounded-full border border-[#ba5f73]/15 w-[76vw] max-w-[720px] h-[76vw] max-h-[720px]" />
@@ -256,9 +256,9 @@ export default function Home() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Expanded Wedding Card Showcase with Countdown */}
-          <section id="card-details" className="section-wrap pt-12 pb-6 text-center">
+          <section id="card-details" className="section-wrap pt-8 sm:pt-12 pb-4 sm:pb-6 text-center">
         <motion.div 
-          className="max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 border border-[#dfbe7f]/50 bg-gradient-to-b from-[#fdfaf5] via-[#faf3ec] to-[#f7ece4] shadow-[0_20px_50px_rgba(83,35,47,0.08)] relative overflow-hidden"
+          className="max-w-2xl mx-auto rounded-2xl sm:rounded-3xl p-4 sm:p-12 border border-[#dfbe7f]/50 bg-gradient-to-b from-[#fdfaf5] via-[#faf3ec] to-[#f7ece4] shadow-[0_20px_50px_rgba(83,35,47,0.08)] relative overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

@@ -57,16 +57,16 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="fixed bottom-6 right-6 z-50"
+      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50"
     >
-      <div className="bg-white/90 backdrop-blur-md p-3 rounded-full shadow-lg border border-primary/20 flex items-center gap-3 pr-5">
-        <div className={`p-2 rounded-full ${isPlaying ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}`}>
-          <Music size={18} />
+      <div className="bg-white/95 backdrop-blur-md p-2 sm:p-3 rounded-full shadow-lg border border-primary/20 flex items-center gap-2 sm:gap-3 pr-3 sm:pr-5">
+        <div className={`p-1.5 sm:p-2 rounded-full ${isPlaying ? 'bg-primary text-white' : 'bg-muted text-muted-foreground'}`}>
+          <Music size={15} />
         </div>
         
-        <div className="flex flex-col">
-          <span className="text-xs font-bold text-primary">Vivah • Milan Abhi Aadha Adhura</span>
-          <span className="text-[10px] text-muted-foreground">{isPlaying ? "Playing" : "Paused"}</span>
+        <div className="flex flex-col max-w-[120px] sm:max-w-none">
+          <span className="text-[11px] sm:text-xs font-bold text-primary truncate">Vivah • Milan Abhi...</span>
+          <span className="text-[9px] sm:text-[10px] text-muted-foreground">{isPlaying ? "Playing" : "Paused"}</span>
         </div>
 
         <div className="flex items-center gap-2 ml-2">

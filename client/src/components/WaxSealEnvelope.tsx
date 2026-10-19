@@ -33,7 +33,7 @@ export function WaxSealEnvelope({ onOpen, isOpened }: WaxSealEnvelopeProps) {
     <div className="relative w-full max-w-[560px] mx-auto flex flex-col items-center select-none">
       {/* 3D Envelope Stage */}
       <div 
-        className="relative w-full aspect-[1.48/1] max-w-[520px] mx-auto"
+        className="relative w-full aspect-[1.42/1] sm:aspect-[1.48/1] max-w-[520px] mx-auto"
         style={{ perspective: "1400px" }}
       >
         {/* Glow ambient background aura */}
@@ -56,7 +56,7 @@ export function WaxSealEnvelope({ onOpen, isOpened }: WaxSealEnvelopeProps) {
 
           {/* Invitation Card Inside Envelope that slides out */}
           <motion.div
-            className="absolute inset-x-4 top-3 bottom-3 rounded-xl bg-gradient-to-b from-[#fdfbf7] to-[#f9f3ec] p-6 text-center border border-[#d2b87f]/60 shadow-[0_4px_20px_rgba(83,35,47,0.08)] flex flex-col items-center justify-between z-10"
+            className="absolute inset-x-2.5 sm:inset-x-4 top-2 sm:top-3 bottom-3 sm:bottom-3 rounded-xl bg-gradient-to-b from-[#fdfbf7] to-[#f9f3ec] p-2.5 sm:p-6 text-center border border-[#d2b87f]/60 shadow-[0_4px_20px_rgba(83,35,47,0.08)] flex flex-col items-center justify-between z-10 overflow-hidden"
             initial={false}
             animate={
               isOpened
@@ -66,32 +66,32 @@ export function WaxSealEnvelope({ onOpen, isOpened }: WaxSealEnvelopeProps) {
           >
             {/* Elegant Card Header */}
             <div>
-              <p className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#ba5f73] font-semibold font-sans">
+              <p className="text-[9px] sm:text-xs tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#ba5f73] font-semibold font-sans">
                 A Family Celebration • Kanpur
               </p>
-              <div className="flex items-center justify-center gap-3 my-1.5 opacity-70">
-                <span className="h-[1px] w-8 bg-[#c59b5d]" />
+              <div className="flex items-center justify-center gap-2 sm:gap-3 my-1 sm:my-1.5 opacity-70">
+                <span className="h-[1px] w-6 sm:w-8 bg-[#c59b5d]" />
                 <span className="w-1.5 h-1.5 rotate-45 border border-[#c59b5d]" />
-                <span className="h-[1px] w-8 bg-[#c59b5d]" />
+                <span className="h-[1px] w-6 sm:w-8 bg-[#c59b5d]" />
               </div>
-              <p className="text-xs sm:text-sm italic font-serif text-[#73545a]">
+              <p className="text-[11px] sm:text-sm italic font-serif text-[#73545a]">
                 With the blessings of our families
               </p>
             </div>
 
             {/* Names on Card */}
-            <div className="my-auto py-1">
-              <h1 className="font-script text-4xl sm:text-5xl text-[#53232f] tracking-wide leading-tight">
-                Ankita <span className="font-serif italic text-2xl sm:text-3xl text-[#c59b5d]">&amp;</span> Shivam
+            <div className="my-auto py-0.5 sm:py-1">
+              <h1 className="font-script text-2xl sm:text-5xl text-[#53232f] tracking-wide leading-tight">
+                Ankita <span className="font-serif italic text-lg sm:text-3xl text-[#c59b5d]">&amp;</span> Shivam
               </h1>
-              <p className="text-[11px] sm:text-xs tracking-[0.2em] uppercase font-semibold text-[#ba5f73] mt-1">
+              <p className="text-[9px] sm:text-xs tracking-[0.18em] sm:tracking-[0.2em] uppercase font-semibold text-[#ba5f73] mt-0.5 sm:mt-1">
                 9 February 2027 <i>·</i> Kanpur
               </p>
             </div>
 
             {/* Card Footer Note */}
-            <div>
-              <p className="text-[11px] sm:text-xs font-serif text-[#67474d] max-w-[340px] mx-auto leading-relaxed">
+            <div className="hidden sm:block">
+              <p className="text-[10px] sm:text-xs font-serif text-[#67474d] max-w-[340px] mx-auto leading-tight sm:leading-relaxed">
                 Together with our families, we invite you to be part of the beginning of forever.
               </p>
             </div>
@@ -119,7 +119,7 @@ export function WaxSealEnvelope({ onOpen, isOpened }: WaxSealEnvelopeProps) {
             <div 
               className="absolute inset-0 bg-gradient-to-t from-[#f1e3d7] via-[#f9efe6] to-[#faefe5] border-b border-[#dfcfbf] rounded-b-2xl"
               style={{
-                clipPath: "polygon(0 100%, 100% 100%, 50% 50%)",
+                clipPath: "polygon(0 100%, 100% 100%, 50% 44%)",
                 filter: "drop-shadow(0 -4px 10px rgba(83,35,47,0.08))"
               }}
             />

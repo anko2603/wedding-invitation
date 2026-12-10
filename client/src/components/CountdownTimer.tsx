@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { CalendarHeart, Clock } from "lucide-react";
 
 const WEDDING_DATE = new Date("2027-02-09T18:00:00+05:30").getTime();
 
@@ -32,41 +30,48 @@ export function CountdownTimer() {
     return () => clearInterval(timer);
   }, []);
 
-  const timeUnits = [
-    { label: "Days", value: timeLeft.days },
-    { label: "Hours", value: timeLeft.hours },
-    { label: "Minutes", value: timeLeft.minutes },
-    { label: "Seconds", value: timeLeft.seconds },
-  ];
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <div className="w-full max-w-xl mx-auto my-6 sm:my-10 px-0 sm:px-4">
-      <div className="text-center mb-5">
-        <p className="text-[10px] sm:text-xs uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#c59b5d] font-semibold flex items-center justify-center gap-1.5 sm:gap-2">
-          <CalendarHeart size={13} className="text-[#ba5f73]" />
-          <span>Counting Down To Forever</span>
-          <CalendarHeart size={13} className="text-[#ba5f73]" />
-        </p>
-        <p className="text-[11px] sm:text-xs text-[#8c6d72] italic font-serif mt-1">
-          Until we celebrate Ankita &amp; Shivam's wedding day
-        </p>
-      </div>
+    <div className="w-full max-w-3xl mx-auto">
+      <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#3B101A] via-[#26090F] to-[#3B101A] p-7 sm:p-12 border border-[#C19A62]/70 shadow-[0_26px_60px_rgba(0,0,0,0.45)] relative overflow-hidden text-center">
+        <div className="absolute inset-2.5 sm:inset-3.5 rounded-xl sm:rounded-2xl border border-[#C19A62]/30 pointer-events-none" />
 
-      <div className="grid grid-cols-4 gap-1.5 sm:gap-4">
-        {timeUnits.map((unit) => (
-          <motion.div
-            key={unit.label}
-            className="flex flex-col items-center justify-center p-2 sm:p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-[#dfbe7f]/40 shadow-[0_4px_16px_rgba(83,35,47,0.05)] text-center"
-            whileHover={{ y: -2 }}
-          >
-            <span className="font-serif font-bold text-xl sm:text-4xl text-[#53232f] tracking-tight">
-              {String(unit.value).padStart(2, "0")}
-            </span>
-            <span className="text-[8px] sm:text-[11px] font-sans uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#ba5f73] mt-0.5 sm:mt-1 font-semibold">
-              {unit.label}
-            </span>
-          </motion.div>
-        ))}
+        <p className="relative z-10 text-[10px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold">
+          Counting Down
+        </p>
+        <h2 className="relative z-10 font-serif text-3xl sm:text-5xl text-[#F7EDE1] mt-2 mb-7">
+          Until Our <em className="font-script text-[#C19A62] font-normal text-4xl sm:text-6xl">Forever</em> Begins.
+        </h2>
+
+        <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-6 text-[#F7EDE1]">
+          {[
+            { label: "Days", value: pad(timeLeft.days) },
+            { label: "Hours", value: pad(timeLeft.hours) },
+            { label: "Minutes", value: pad(timeLeft.minutes) },
+            { label: "Seconds", value: pad(timeLeft.seconds) },
+          ].map((unit, idx) => (
+            <div key={unit.label} className="flex items-center gap-2 sm:gap-6">
+              <div className="flex flex-col items-center">
+                <span className="font-serif text-3xl sm:text-6xl font-medium tracking-wider tabular-nums text-[#F7EDE1]">
+                  {unit.value}
+                </span>
+                <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-[#C19A62] mt-1.5 font-medium">
+                  {unit.label}
+                </span>
+              </div>
+              {idx < 3 && (
+                <span className="font-serif text-2xl sm:text-5xl text-[#C19A62]/80 -mt-5">
+                  :
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <p className="relative z-10 text-xs sm:text-sm text-[#F7EDE1]/75 italic font-serif mt-6">
+          9 February 2027 &middot; Kanpur, India
+        </p>
       </div>
     </div>
   );

@@ -264,8 +264,8 @@ export default function Home() {
   };
 
   const shareInvitation = async () => {
-    const title = "Ankita & Shivam — Wedding Invitation";
-    const text = "With our families' blessings, Ankita & Shivam invite you to celebrate their wedding.";
+    const title = "Ankita & Shivam Wedding Invitation";
+    const text = "Ankita & Shivam Wedding Invitation — 9 February 2027 · Kanpur";
     try {
       if (navigator.share) {
         await navigator.share({ title, text, url: invitationUrl });

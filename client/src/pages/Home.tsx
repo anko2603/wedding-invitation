@@ -34,6 +34,7 @@ import photo9 from "@/assets/new_album/photo-9.jpg";
 import photo10 from "@/assets/new_album/photo-10.jpg";
 import babysBreath from "@/assets/babys-breath.png";
 import royalScrollBg from "@/assets/royal-scroll.jpg";
+import saveTheDateVideo from "@/assets/save-the-date.mp4";
 
 const directionsUrl = "https://www.google.com/maps/dir//SR+GALAXY,+Taudhakpur+Rd,+Naubasta,+Kanpur,+Uttar+Pradesh+208021/@26.4471737,80.3383828,11z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x399c47d4e4b7acd3:0x87d4d67be34ea050!2m2!1d80.3220866!2d26.3796038?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D";
 const receptionDirectionsUrl = "https://maps.app.goo.gl/9QMNEC67i7qX7mRU9?g_st=aw";
@@ -340,6 +341,64 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reducedMotion ? 0.01 : 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
+          {/* ==================== 2. SPECIAL ANNOUNCEMENT SECTION ==================== */}
+          <section id="scratch" className="py-16 sm:py-24 px-4 bg-[#702B3C]/72 flex flex-col items-center relative overflow-hidden">
+            <img
+              src={photo9}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none"
+            />
+            <div className="text-center mb-8 max-w-xl">
+              <p className="text-[11px] uppercase tracking-[0.26em] text-[#F7EDE1]/90 font-semibold mb-2" style={{ fontFamily: "var(--font-label)" }}>
+                A Little Secret
+              </p>
+              <h2 className="font-serif text-3xl sm:text-5xl text-[#F7EDE1]">
+                There&rsquo;s Something Special <em className="font-script text-[#C19A62] text-4xl sm:text-6xl font-normal">We Can&rsquo;t Wait</em> to Share.
+              </h2>
+            </div>
+
+            <div className={`scratch-card rounded-2xl ${revealed ? "scratch-card--revealed" : ""}`}>
+              <div className="scratch-message" aria-live="polite" aria-hidden={!revealed}>
+                <span className="scratch-spark" aria-hidden="true" />
+                <p>Hamara ghar bhi banne wala hai… shaadi wala ghar!</p>
+                <strong>Save the Date — 9 February 2027.</strong>
+              </div>
+              {!revealed && (
+                <canvas
+                  ref={canvasRef}
+                  className="scratch-canvas"
+                  aria-label="Scratch this surface to reveal the wedding announcement"
+                  onPointerDown={handlePointerDown}
+                  onPointerMove={scratch}
+                  onPointerUp={handlePointerUp}
+                  onPointerLeave={handlePointerUp}
+                  onPointerCancel={handlePointerUp}
+                />
+              )}
+              <div className="scratch-card-corner" aria-hidden="true">A + S</div>
+            </div>
+
+            <button
+              className="mt-7 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold tracking-[0.18em] uppercase border border-[#C19A62] shadow-lg transition-all cursor-pointer"
+              onClick={reveal}
+            >
+              <span>{revealed ? "Announcement Revealed" : "Reveal Announcement →"}</span>
+            </button>
+          </section>
+
+          {/* ==================== 3. COUNTDOWN SECTION ==================== */}
+          <section id="countdown" className="py-14 sm:py-20 px-4 bg-[#541B2A]/70">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75 }}
+            >
+              <CountdownTimer />
+            </motion.div>
+          </section>
+
           {/* ==================== 5. ROYAL WEDDING SCROLL INVITATION CARD ==================== */}
           <section id="card-details" className="py-12 sm:py-20 px-2 sm:px-6 bg-[#26090F]/72">
             <motion.div
@@ -381,12 +440,12 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* 4 Info Columns Centered Inside Each of the 4 Jharokha Arches */}
+              {/* 4 Function Dates Centered Inside Each of the 4 Jharokha Arches */}
               {[
-                { label: "Wedding Date", value: "9 Feb 2027", sub: "Tue · 8:00 PM", left: "22.6%", width: "11.7%" },
-                { label: "Venue", value: "SR Galaxy", sub: "Naubasta, Kanpur", left: "37.2%", width: "11.6%" },
-                { label: "Dress Code", value: "Traditional", sub: "Festive & Formal", left: "51.7%", width: "11.7%" },
-                { label: "Gift Registry", value: "Blessings", sub: "Your presence", left: "66.2%", width: "11.6%" },
+                { label: "Haldi", value: "6 Feb 2027", sub: "Morning Festivities", left: "22.6%", width: "11.7%" },
+                { label: "Mehndi", value: "7 Feb 2027", sub: "Afternoon Onwards", left: "37.2%", width: "11.6%" },
+                { label: "Baraat & Pheras", value: "9 Feb 2027", sub: "Tue · 8:00 PM", left: "51.7%", width: "11.7%" },
+                { label: "Reception", value: "12 Feb 2027", sub: "Evening Celebration", left: "66.2%", width: "11.6%" },
               ].map((info) => (
                 <div
                   key={info.label}
@@ -407,6 +466,40 @@ export default function Home() {
                   </span>
                 </div>
               ))}
+            </motion.div>
+          </section>
+
+          {/* ==================== SAVE THE DATE VIDEO SECTION ==================== */}
+          <section id="save-the-date" className="py-16 sm:py-24 px-4 bg-[#541B2A]/72 relative overflow-hidden">
+            <img src={babysBreath} alt="" aria-hidden="true" className="hidden md:block absolute -left-8 top-8 w-36 h-auto pointer-events-none opacity-60 rotate-12" />
+            <img src={babysBreath} alt="" aria-hidden="true" className="hidden md:block absolute -right-8 bottom-8 w-36 h-auto pointer-events-none opacity-60 -scale-x-100 -rotate-12" />
+            <motion.div
+              className="max-w-4xl mx-auto text-center space-y-6"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.75 }}
+            >
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold mb-2" style={{ fontFamily: "var(--font-label)" }}>
+                  Save The Date
+                </p>
+                <h2 className="font-serif text-3xl sm:text-5xl text-[#F7EDE1] leading-tight">
+                  A Glimpse of <em className="font-script text-[#C19A62] text-4xl sm:text-6xl font-normal">Our Forever.</em>
+                </h2>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border-2 border-[#C19A62]/80 bg-[#26090F] shadow-[0_28px_64px_rgba(0,0,0,0.65)]">
+                <video
+                  src={saveTheDateVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  className="w-full max-h-[75vh] object-contain mx-auto bg-black"
+                />
+              </div>
             </motion.div>
           </section>
 
@@ -463,64 +556,6 @@ export default function Home() {
                 </div>
               </motion.div>
             </div>
-          </section>
-
-          {/* ==================== 7. COUNTDOWN SECTION ==================== */}
-          <section id="countdown" className="py-14 sm:py-20 px-4 bg-[#541B2A]/70">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75 }}
-            >
-              <CountdownTimer />
-            </motion.div>
-          </section>
-
-          {/* ==================== 8. SPECIAL ANNOUNCEMENT SECTION ==================== */}
-          <section id="scratch" className="py-16 sm:py-24 px-4 bg-[#702B3C]/72 flex flex-col items-center relative overflow-hidden">
-            <img
-              src={photo9}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity pointer-events-none"
-            />
-            <div className="text-center mb-8 max-w-xl">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#F7EDE1]/90 font-semibold mb-2" style={{ fontFamily: "var(--font-label)" }}>
-                A Little Secret
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#F7EDE1]">
-                There&rsquo;s Something Special <em className="font-script text-[#C19A62] text-4xl sm:text-6xl font-normal">We Can&rsquo;t Wait</em> to Share.
-              </h2>
-            </div>
-
-            <div className={`scratch-card rounded-2xl ${revealed ? "scratch-card--revealed" : ""}`}>
-              <div className="scratch-message" aria-live="polite" aria-hidden={!revealed}>
-                <span className="scratch-spark" aria-hidden="true" />
-                <p>Hamara ghar bhi banne wala hai… shaadi wala ghar!</p>
-                <strong>Save the Date — 9 February 2027.</strong>
-              </div>
-              {!revealed && (
-                <canvas
-                  ref={canvasRef}
-                  className="scratch-canvas"
-                  aria-label="Scratch this surface to reveal the wedding announcement"
-                  onPointerDown={handlePointerDown}
-                  onPointerMove={scratch}
-                  onPointerUp={handlePointerUp}
-                  onPointerLeave={handlePointerUp}
-                  onPointerCancel={handlePointerUp}
-                />
-              )}
-              <div className="scratch-card-corner" aria-hidden="true">A + S</div>
-            </div>
-
-            <button
-              className="mt-7 inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold tracking-[0.18em] uppercase border border-[#C19A62] shadow-lg transition-all cursor-pointer"
-              onClick={reveal}
-            >
-              <span>{revealed ? "Announcement Revealed" : "Reveal Announcement →"}</span>
-            </button>
           </section>
 
           {/* ==================== 9. THE WEDDING DAY – JOURNEY PATH TIMELINE ==================== */}
@@ -593,7 +628,7 @@ export default function Home() {
 
                         <div className="flex-1 md:flex-none flex flex-col md:items-center">
                           <span
-                            className="inline-block px-2.5 py-0.5 rounded-full bg-[#26090F]/80 border border-[#C19A62]/45 text-[9.5px] uppercase tracking-[0.16em] text-[#DFBE8A] font-semibold mb-1.5"
+                            className="inline-block w-fit px-2.5 py-0.5 rounded-full bg-[#26090F]/80 border border-[#C19A62]/45 text-[9.5px] uppercase tracking-[0.16em] text-[#DFBE8A] font-semibold mb-1.5"
                             style={{ fontFamily: "var(--font-label)" }}
                           >
                             {event.day}
@@ -741,59 +776,100 @@ export default function Home() {
             )}
           </AnimatePresence>
 
-          {/* ==================== 11. VENUE SECTION (3-Column Horizontal) ==================== */}
+          {/* ==================== 11. VENUE SECTION (Wedding + Reception) ==================== */}
           <section id="location" className="py-16 sm:py-24 px-4 bg-[#541B2A]/72">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-              <div className="md:col-span-4 space-y-4">
-                <p className="text-[11px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold" style={{ fontFamily: "var(--font-label)" }}>
-                  We&rsquo;ll Meet You There
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#F7EDE1]">
-                  Kanpur, With <em className="font-script text-[#C19A62] text-4xl sm:text-5xl font-normal">All Our Love.</em>
-                </h2>
-                <p className="text-sm text-[#F7EDE1]/85">
-                  Join us as we celebrate the most beautiful beginning of our lives.
-                </p>
-                <div className="flex items-start gap-2.5 text-[#F7EDE1]">
-                  <MapPin size={18} className="text-[#C19A62] shrink-0 mt-1" />
-                  <address className="not-italic text-sm leading-relaxed">
-                    <strong className="tracking-wider uppercase text-xs text-[#C19A62] block">SR GALAXY</strong>
-                    Taudhakpur Rd, Naubasta<br />
-                    Kanpur, Uttar Pradesh 208021
-                  </address>
-                </div>
-                <a
-                  href={directionsUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
-                >
-                  <span>Get Directions</span>
-                  <ArrowRight size={15} />
-                </a>
-              </div>
-
-              <div className="md:col-span-5">
-                <div className="rounded-xl overflow-hidden border-2 border-[#C19A62]/70 bg-[#26090F] shadow-xl">
-                  <iframe
-                    title="SR Galaxy Kanpur Map"
-                    src="https://www.google.com/maps?q=SR+GALAXY+Taudhakpur+Rd+Naubasta+Kanpur+Uttar+Pradesh+208021&output=embed"
-                    className="w-full h-56 border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </div>
-
-              <div className="md:col-span-3 flex justify-center">
-                <div className="bg-[#F7EDE1] text-[#3B101A] p-5 rounded-2xl border-2 border-[#C19A62] shadow-[0_20px_44px_rgba(0,0,0,0.38)] text-center w-full max-w-[230px]">
-                  <div className="inline-block p-2 border border-[#C19A62]/55 rounded-xl bg-white">
-                    <QRCodeSVG value={directionsUrl} size={150} bgColor="#FFFFFF" fgColor="#26090F" level="H" includeMargin />
+            <div className="max-w-6xl mx-auto space-y-12">
+              {/* Wedding Venue (9 Feb 2027) */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div className="md:col-span-4 space-y-4">
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold" style={{ fontFamily: "var(--font-label)" }}>
+                    We&rsquo;ll Meet You There
+                  </p>
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#F7EDE1]">
+                    Kanpur, With <em className="font-script text-[#C19A62] text-4xl sm:text-5xl font-normal">All Our Love.</em>
+                  </h2>
+                  <p className="text-sm text-[#F7EDE1]/85">
+                    Join us as we celebrate the most beautiful beginning of our lives.
+                  </p>
+                  <div className="flex items-start gap-2.5 text-[#F7EDE1]">
+                    <MapPin size={18} className="text-[#C19A62] shrink-0 mt-1" />
+                    <address className="not-italic text-sm leading-relaxed">
+                      <strong className="tracking-wider uppercase text-xs text-[#C19A62] block">Wedding &middot; 9 Feb 2027 &mdash; SR GALAXY</strong>
+                      Taudhakpur Rd, Naubasta<br />
+                      Kanpur, Uttar Pradesh 208021
+                    </address>
                   </div>
-                  <p className="font-serif italic text-sm text-[#3B101A] mt-2.5">Scan for Location</p>
-                  <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C19A62] font-semibold mt-1">
-                    SR GALAXY · KANPUR
-                  </span>
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+                  >
+                    <span>Get Directions</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </div>
+
+                <div className="md:col-span-5">
+                  <div className="rounded-xl overflow-hidden border-2 border-[#C19A62]/70 bg-[#26090F] shadow-xl">
+                    <iframe
+                      title="SR Galaxy Kanpur Map"
+                      src="https://www.google.com/maps?q=SR+GALAXY+Taudhakpur+Rd+Naubasta+Kanpur+Uttar+Pradesh+208021&output=embed"
+                      className="w-full h-56 border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+                </div>
+
+                <div className="md:col-span-3 flex justify-center">
+                  <div className="bg-[#F7EDE1] text-[#3B101A] p-5 rounded-2xl border-2 border-[#C19A62] shadow-[0_20px_44px_rgba(0,0,0,0.38)] text-center w-full max-w-[230px]">
+                    <div className="inline-block p-2 border border-[#C19A62]/55 rounded-xl bg-white">
+                      <QRCodeSVG value={directionsUrl} size={150} bgColor="#FFFFFF" fgColor="#26090F" level="H" includeMargin />
+                    </div>
+                    <p className="font-serif italic text-sm text-[#3B101A] mt-2.5">Scan for Location</p>
+                    <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C19A62] font-semibold mt-1">
+                      SR GALAXY · KANPUR
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Reception Location (12 Feb 2027) */}
+              <div className="border-t border-[#C19A62]/25 pt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div className="md:col-span-9 space-y-3 text-center md:text-left">
+                  <p className="text-[11px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold" style={{ fontFamily: "var(--font-label)" }}>
+                    Reception &middot; 12 February 2027
+                  </p>
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#F7EDE1]">
+                    Evening Celebration <em className="font-script text-[#C19A62] text-3xl sm:text-4xl font-normal">Follows With Joy.</em>
+                  </h3>
+                  <p className="text-sm text-[#F7EDE1]/85 max-w-xl mx-auto md:mx-0">
+                    Continue the celebrations with dinner, music, and warm blessings on 12 February 2027.
+                  </p>
+                  <div className="pt-1">
+                    <a
+                      href={receptionDirectionsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+                    >
+                      <span>Get Reception Directions</span>
+                      <ArrowRight size={15} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="md:col-span-3 flex justify-center">
+                  <div className="bg-[#F7EDE1] text-[#3B101A] p-5 rounded-2xl border-2 border-[#C19A62] shadow-[0_20px_44px_rgba(0,0,0,0.38)] text-center w-full max-w-[230px]">
+                    <div className="inline-block p-2 border border-[#C19A62]/55 rounded-xl bg-white">
+                      <QRCodeSVG value={receptionDirectionsUrl} size={150} bgColor="#FFFFFF" fgColor="#26090F" level="H" includeMargin />
+                    </div>
+                    <p className="font-serif italic text-sm text-[#3B101A] mt-2.5">Scan for Reception</p>
+                    <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C19A62] font-semibold mt-1">
+                      12 FEB 2027 · RECEPTION
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

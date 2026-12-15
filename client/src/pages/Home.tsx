@@ -837,26 +837,44 @@ export default function Home() {
 
               {/* Reception Location (12 Feb 2027) */}
               <div className="border-t border-[#C19A62]/25 pt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-9 space-y-3 text-center md:text-left">
+                <div className="md:col-span-4 space-y-4">
                   <p className="text-[11px] uppercase tracking-[0.26em] text-[#C19A62] font-semibold" style={{ fontFamily: "var(--font-label)" }}>
                     Reception &middot; 12 February 2027
                   </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#F7EDE1]">
-                    Evening Celebration <em className="font-script text-[#C19A62] text-3xl sm:text-4xl font-normal">Follows With Joy.</em>
+                  <h3 className="font-serif text-3xl sm:text-4xl text-[#F7EDE1]">
+                    Varanasi, With <em className="font-script text-[#C19A62] text-4xl sm:text-5xl font-normal">All Our Joy.</em>
                   </h3>
-                  <p className="text-sm text-[#F7EDE1]/85 max-w-xl mx-auto md:mx-0">
+                  <p className="text-sm text-[#F7EDE1]/85">
                     Continue the celebrations with dinner, music, and warm blessings on 12 February 2027.
                   </p>
-                  <div className="pt-1">
-                    <a
-                      href={receptionDirectionsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
-                    >
-                      <span>Get Reception Directions</span>
-                      <ArrowRight size={15} />
-                    </a>
+                  <div className="flex items-start gap-2.5 text-[#F7EDE1]">
+                    <MapPin size={18} className="text-[#C19A62] shrink-0 mt-1" />
+                    <address className="not-italic text-sm leading-relaxed">
+                      <strong className="tracking-wider uppercase text-xs text-[#C19A62] block">Reception &middot; 12 Feb 2027 &mdash; PARAS LAWN</strong>
+                      Kandwa Gate<br />
+                      Varanasi, Uttar Pradesh 221004
+                    </address>
+                  </div>
+                  <a
+                    href={receptionDirectionsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold uppercase tracking-[0.16em] transition-colors"
+                  >
+                    <span>Get Reception Directions</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </div>
+
+                <div className="md:col-span-5">
+                  <div className="rounded-xl overflow-hidden border-2 border-[#C19A62]/70 bg-[#26090F] shadow-xl">
+                    <iframe
+                      title="Paras Lawn Varanasi Map"
+                      src="https://www.google.com/maps?q=Paras+Lawn+Kandwa+Gate+Varanasi+Uttar+Pradesh+221004&output=embed"
+                      className="w-full h-56 border-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
                   </div>
                 </div>
 
@@ -867,7 +885,7 @@ export default function Home() {
                     </div>
                     <p className="font-serif italic text-sm text-[#3B101A] mt-2.5">Scan for Reception</p>
                     <span className="block text-[9px] tracking-[0.2em] uppercase text-[#C19A62] font-semibold mt-1">
-                      12 FEB 2027 · RECEPTION
+                      PARAS LAWN · VARANASI
                     </span>
                   </div>
                 </div>

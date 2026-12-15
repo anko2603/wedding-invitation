@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import { Play, Pause, Music, Volume2, VolumeX } from "lucide-react";
 import { motion } from "framer-motion";
 
-import songPath from "@/assets/vivah_song.mp3";
+import songPath from "@/assets/aaj_sajeya.m4a";
 
 export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -14,7 +14,7 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
   useEffect(() => {
     soundRef.current = new Howl({
       src: [songPath],
-      format: ['mp3'],
+      format: ['m4a'],
       html5: true,
       loop: true,
       volume: 0.5,
@@ -65,7 +65,7 @@ export function MusicPlayer({ autoPlay = false }: { autoPlay?: boolean }) {
         </div>
         
         <div className="flex flex-col max-w-[120px] sm:max-w-none">
-          <span className="text-[11px] sm:text-xs font-bold text-[#3E2029] truncate">Vivah • Milan Abhi...</span>
+          <span className="text-[11px] sm:text-xs font-bold text-[#3E2029] truncate">Aaj Sajeya • Goldie Sohel</span>
           <span className="text-[9px] sm:text-[10px] text-[#8C4757]">{isPlaying ? "Playing" : "Paused"}</span>
         </div>
 

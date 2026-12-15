@@ -97,6 +97,15 @@ const ReceptionIcon = () => (
   </svg>
 );
 
+const EngagementIcon = () => (
+  <svg viewBox="0 0 40 40" className="w-7 h-7 text-[#C19A62]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="16.5" cy="23" r="8.5" />
+    <circle cx="24" cy="23" r="8.5" opacity="0.7" />
+    <path d="M16.5 14.5L13.5 10.5L16.5 8L19.5 10.5L16.5 14.5Z" fill="currentColor" fillOpacity="0.3" />
+    <path d="M16.5 5.5V7M11.5 7.5L12.7 8.7M21.5 7.5L20.3 8.7" />
+  </svg>
+);
+
 const events = [
   {
     name: "Haldi",
@@ -115,12 +124,21 @@ const events = [
     Icon: MehndiIcon,
   },
   {
+    name: "Engagement",
+    day: "9 February 2027",
+    time: "Morning · 11:00 AM",
+    venue: "",
+    mapUrl: directionsUrl,
+    number: "03",
+    Icon: EngagementIcon,
+  },
+  {
     name: "Baraat & Pheras",
     day: "9 February 2027",
     time: "Baraat & Sacred Vows",
     venue: "",
     mapUrl: directionsUrl,
-    number: "03",
+    number: "04",
     Icon: BaraatIcon,
   },
   {
@@ -128,7 +146,7 @@ const events = [
     day: "10 February 2027",
     time: "Morning Departure",
     venue: "SR Galaxy, Kanpur",
-    number: "04",
+    number: "05",
     Icon: VidaiIcon,
   },
   {
@@ -137,7 +155,7 @@ const events = [
     time: "Evening Celebration",
     venue: "",
     mapUrl: receptionDirectionsUrl,
-    number: "05",
+    number: "06",
     Icon: ReceptionIcon,
   },
 ];
@@ -282,8 +300,8 @@ export default function Home() {
   const handleOpenInvitation = () => {
     setOpened(true);
     setTimeout(() => {
-      const cardEl = document.getElementById("card-details");
-      if (cardEl) cardEl.scrollIntoView({ behavior: "smooth" });
+      const nextEl = document.getElementById("scratch");
+      if (nextEl) nextEl.scrollIntoView({ behavior: "smooth" });
     }, 1150);
   };
 
@@ -444,7 +462,7 @@ export default function Home() {
               {[
                 { label: "Haldi", value: "6 Feb 2027", sub: "Morning Festivities", left: "22.6%", width: "11.7%" },
                 { label: "Mehndi", value: "7 Feb 2027", sub: "Afternoon Onwards", left: "37.2%", width: "11.6%" },
-                { label: "Baraat & Pheras", value: "9 Feb 2027", sub: "Tue · 8:00 PM", left: "51.7%", width: "11.7%" },
+                { label: "Engagement & Baraat", value: "9 Feb 2027", sub: "11 AM · 8:00 PM", left: "51.7%", width: "11.7%" },
                 { label: "Reception", value: "12 Feb 2027", sub: "Evening Celebration", left: "66.2%", width: "11.6%" },
               ].map((info) => (
                 <div
@@ -607,7 +625,7 @@ export default function Home() {
                 {/* Vertical Gold Journey Path on Mobile */}
                 <div className="md:hidden absolute left-7 top-6 bottom-6 w-px border-l border-dashed border-[#C19A62]/60" aria-hidden="true" />
 
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 relative z-10">
+                <div className="grid grid-cols-1 md:grid-cols-6 gap-8 md:gap-4 relative z-10">
                   {events.map((event, idx) => {
                     const EventIcon = event.Icon;
                     return (

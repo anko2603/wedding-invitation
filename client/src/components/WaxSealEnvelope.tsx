@@ -340,7 +340,7 @@ export function WaxSealEnvelope({ onOpen, isOpened }: WaxSealEnvelopeProps) {
             className="flex flex-col items-center gap-2"
           >
             <a
-              href="#card-details"
+              href="#scratch"
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F7EDE1] hover:bg-[#C19A62] text-[#26090F] text-xs font-semibold tracking-[0.16em] uppercase border border-[#C19A62] shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
             >
               <span>Explore Details</span>
